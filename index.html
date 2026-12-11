@@ -9,7 +9,6 @@
 <style>:root{color-scheme:dark}html,body{margin:0;background:#0b1812;color:#e6f0e8;font-family:system-ui,-apple-system,sans-serif}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
 <style>
-/* Раскладка: широкая шапка с бороздами, дальше секции-панели на тёмно-зелёном поле. Акцент один: цвет спелой пшеницы. */
 :root{
   --bg:#0b1812; --surface:#12261c; --surface2:#183226; --line:#254737; --grid:#1f3b2d; --axis:#3d6450;
   --text:#e6f0e8; --muted:#9bb5a5; --accent:#e0b552; --accent-ink:#17210f;
@@ -31,8 +30,8 @@ a{color:inherit}
 .muted{color:var(--muted)}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
 
-/* шапка */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:1.05rem}
@@ -41,7 +40,6 @@ a{color:inherit}
 .nav a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:.95rem}
 .nav a:hover{background:var(--surface);color:var(--text)}
 
-/* первый экран */
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0f2218 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
 .furrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .furrows path{fill:none;stroke:#1d4030;stroke-width:1.4}
@@ -64,7 +62,6 @@ a{color:inherit}
 .hero-card li{display:flex;justify-content:space-between;gap:12px}
 .hero-card li span:first-child{color:var(--muted)}
 
-/* секции */
 .section{padding-block:56px;scroll-margin-top:var(--top-offset)}
 .section + .section{border-top:1px solid var(--line)}
 .sec-head{display:grid;gap:8px;margin-bottom:24px;max-width:62ch}
@@ -73,7 +70,6 @@ a{color:inherit}
 .panel h3{margin-bottom:4px}
 .panel > .muted.sub{font-size:.92rem;margin-bottom:14px}
 
-/* поля */
 .field{display:grid;gap:5px;min-width:0}
 .field span{font-size:.82rem;color:var(--muted)}
 select,input[type=text]{width:100%;min-width:0;background:#0e1f16;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.62rem .7rem;font:16px var(--f-body)}
@@ -86,7 +82,6 @@ select:hover,input[type=text]:hover{border-color:var(--axis)}
 .badge{font-size:.82rem;color:var(--muted);padding:6px 10px;border:1px solid var(--line);border-radius:999px}
 .badge.live{color:var(--good-text);border-color:#1d5a2c}
 
-/* прогноз */
 .forecast-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
 .stat-list{display:grid;gap:16px;align-content:start}
 .stat .k{font-size:.85rem;color:var(--muted)}
@@ -105,7 +100,6 @@ select:hover,input[type=text]:hover{border-color:var(--axis)}
 .state.wet{color:#7cc0e0}
 .state svg{flex:none}
 
-/* графики */
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart-title{font-size:.95rem;font-weight:600;margin-bottom:8px}
@@ -142,7 +136,6 @@ table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:
 th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);font-weight:500}
 
-/* инструменты */
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:12px 0}
 .out{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:.95rem}
@@ -158,7 +151,6 @@ th{color:var(--muted);font-weight:500}
 .cal li.now{background:var(--surface2);border-color:var(--axis)}
 .cal li.now .when{color:var(--accent);font-weight:600}
 
-/* бот */
 .bot-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--surface2);border:1px solid var(--axis);display:grid;place-items:center;flex:none}
 .bot-head .who{display:grid;line-height:1.25;min-width:0}
@@ -182,7 +174,6 @@ th{color:var(--muted);font-weight:500}
 .numrow .unit{color:var(--muted);white-space:nowrap}
 .err{color:var(--bad-text);font-size:.88rem;min-height:1.2em;margin-top:6px}
 
-/* результат */
 .result{display:grid;gap:16px;margin-top:24px;scroll-margin-top:var(--top-offset)}
 .verdict{display:grid;gap:6px}
 .verdict .big{display:flex;align-items:center;gap:12px;font-size:clamp(2.4rem,8vw,3.4rem);font-weight:600;line-height:1.05;letter-spacing:-.01em;flex-wrap:wrap}
@@ -368,7 +359,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
       <div class="progress" aria-hidden="true"><i id="pbar"></i></div>
       <div class="chat" id="chat" aria-live="polite"></div>
       <form class="answer" id="answer" autocomplete="off">
-        <div class="chips" id="chips"></div>
+        <div class="chips" id="chips" hidden></div>
         <div class="numrow" id="numrow" hidden>
           <div class="inwrap"><input type="text" inputmode="decimal" id="num" aria-label="Ваш ответ"><span class="unit" id="unit"></span></div>
           <button class="btn" type="submit">Далее</button>
@@ -419,6 +410,7 @@ function money(v){
 const smoney=v=>(v>0?'+':'')+money(v);
 function parseNum(s){const v=Number(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(v)&&String(s).trim()!==''?v:NaN;}
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- данные и расчёт ---------- */
 //CALC-START
@@ -793,21 +785,30 @@ function progress(){
   $('#qn').textContent=Math.min(step+1,Q.length);
   backBtn.disabled = step<=0 || step>=Q.length;
 }
+
+/* Жёсткое управление видимостью: hidden + style.display + aria-hidden */
+function setVisible(el,on){
+  if(on){el.hidden=false;el.style.display='';el.removeAttribute('aria-hidden');}
+  else{el.hidden=true;el.style.display='none';el.setAttribute('aria-hidden','true');}
+}
+
 function showAnswerUI(){
   const q=Q[step],c=ans.crop?CROPS[ans.crop]:null;
   chips.innerHTML='';
   errEl.textContent='';
   if(q.t==='chips'){
-    chips.hidden=false;
-    numrow.hidden=true;
+    setVisible(chips,true);
+    setVisible(numrow,false);
     q.opts().forEach(o=>{
-      const b=document.createElement('button');b.type='button';b.className='chip'+(ans[q.k]===o.v?' selected':'');
+      const b=document.createElement('button');b.type='button';
+      b.className='chip'+(ans[q.k]===o.v?' selected':'');
       b.textContent=o.l;
-      b.addEventListener('click',()=>submit(o.v,o.l));chips.appendChild(b);
+      b.addEventListener('click',()=>submit(o.v,o.l));
+      chips.appendChild(b);
     });
   }else{
-    chips.hidden=true;
-    numrow.hidden=false;
+    setVisible(chips,false);
+    setVisible(numrow,true);
     const prev = (q.k in ans) ? ans[q.k] : q.def(c,ans);
     numIn.value=String(prev).replace('.',',');
     $('#unit').textContent=q.unit;
@@ -840,8 +841,8 @@ function start(){
   chat.innerHTML='';step=0;ans={};busy=false;last=null;
   const r=$('#result');r.hidden=true;r.innerHTML='';
   answer.hidden=false;
-  chips.hidden=true;
-  numrow.hidden=true;
+  setVisible(chips,false);
+  setVisible(numrow,false);
   errEl.textContent='';
   ask();
   chat.scrollTop=0;
@@ -862,8 +863,8 @@ backBtn.addEventListener('click',()=>{
 
 function finish(){
   progress();
-  chips.hidden=true;
-  numrow.hidden=true;
+  setVisible(chips,false);
+  setVisible(numrow,false);
   answer.hidden=true;
   say('bot','Спасибо, этого достаточно. Считаю результат сезона…');
   last=calc(ans);
@@ -917,8 +918,9 @@ function renderResult(r){
       '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="wfT"></table></div></details></div>'+
     '<div class="panel concl"><h3>Заключение</h3>'+cc.text.map(t=>'<p>'+t+'</p>').join('')+'<p><b>Что можно сделать</b></p><ul>'+cc.recs.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
       '<p class="note">Модель упрощённая: влияние осадков и жары заложено типовыми коэффициентами культуры, поэтому сравнивайте результат со своими данными.</p></div>'+
-    '<div class="actions"><button type="button" class="btn" id="copy">Скопировать итог</button><button type="button" class="btn ghost" id="again">Рассчитать заново</button></div>';
+    '<div class="actions"><button type="button" class="btn" id="download">Скачать отчёт</button><button type="button" class="btn ghost" id="copy">Скопировать итог</button><button type="button" class="btn ghost" id="again">Рассчитать заново</button></div>';
   $('#again').addEventListener('click',()=>{start();$('#bot').scrollIntoView({behavior:reduce?'auto':'smooth'});});
+  $('#download').addEventListener('click',()=>downloadReport(r,cc));
   $('#copy').addEventListener('click',()=>{
     const txt='Борозда. '+CROPS[ans.crop].n+', '+nf(ans.area,0)+' га. Изменение прибыли: '+smoney(r.delta)+(r.pct!==null?' ('+sg(r.pct)+'%)':'')+'. Прибыль сезона: '+money(r.prof1)+'. '+(cc.text[2]||'');
     const b=$('#copy'),old=b.textContent;
@@ -1016,7 +1018,6 @@ function renderWaterfall(r){
   plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Каскад: вклад урожайности, цены и затрат в изменение прибыли">'+g+'</svg>';
   $('#wfT').innerHTML='<thead><tr><th>Шаг</th><th>Значение</th></tr></thead><tbody>'+rows.map(w=>'<tr><td>'+w.n+'</td><td>'+(w.t?money(w.b):smoney(w.b-w.a))+'</td></tr>').join('')+'</tbody>';
 }
-
 function renderCharts(){
   if(!last)return;
   renderCompare(last);
@@ -1032,10 +1033,126 @@ window.addEventListener('resize',()=>{
   },140);
 },{passive:true});
 
+/* ---------- HTML-отчёт ---------- */
+function labelForAnswer(q){
+  const v=ans[q.k];
+  if(q.t==='chips'){
+    const o=q.opts().find(x=>x.v===v);
+    return o?o.l:String(v);
+  }
+  return nf(v,Number.isInteger(v)?0:2)+' '+q.unit;
+}
+function cssBar(pct,color){
+  const w=Math.max(0,Math.min(100,pct));
+  return '<div style="display:flex;align-items:center;gap:8px;margin:4px 0">'+
+    '<div style="flex:1;background:#e5e7eb;height:14px;border-radius:4px;overflow:hidden">'+
+      '<div style="width:'+w+'%;height:100%;background:'+color+'"></div>'+
+    '</div></div>';
+}
+function buildReport(r,cc){
+  const c=CROPS[ans.crop];
+  const now=new Date();
+  const dateStr=now.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+  const up=r.delta>=0;
+
+  const qaRows=Q.map(q=>'<tr><td>'+escapeHtml(q.q)+'</td><td>'+escapeHtml(labelForAnswer(q))+'</td></tr>').join('');
+  const cmpRows=metrics(r).map(mt=>'<tr><td>'+mt.n+'</td><td>'+money(mt.v[0])+'</td><td>'+money(mt.v[1])+'</td></tr>').join('');
+  const wfTable=wfRows(r).map(w=>'<tr><td>'+w.n+'</td><td>'+(w.t?money(w.b):smoney(w.b-w.a))+'</td></tr>').join('');
+
+  const maxVal=Math.max.apply(null,[r.rev0,r.rev1,r.cost0,r.cost1,r.prof0,r.prof1].map(Math.abs));
+  const scaleBar=v=>maxVal>0?Math.abs(v)/maxVal*100:0;
+  const chartHtml=
+    '<div style="margin:12px 0">'+
+      '<div style="font-size:12px;color:#6b7280;margin:10px 0 2px">Выручка</div>'+
+      cssBar(scaleBar(r.rev0),'#d28e05')+
+      cssBar(scaleBar(r.rev1),'#4a9cbf')+
+      '<div style="font-size:12px;color:#6b7280;margin:10px 0 2px">Затраты</div>'+
+      cssBar(scaleBar(r.cost0),'#d28e05')+
+      cssBar(scaleBar(r.cost1),'#4a9cbf')+
+      '<div style="font-size:12px;color:#6b7280;margin:10px 0 2px">Прибыль</div>'+
+      cssBar(scaleBar(r.prof0),'#d28e05')+
+      cssBar(scaleBar(r.prof1),'#4a9cbf')+
+      '<div style="font-size:11px;color:#9ca3af;margin-top:6px">Оранжевый — прошлый сезон, синий — этот сезон. Длина полосы пропорциональна абсолютной величине.</div>'+
+    '</div>';
+
+  return '<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n'+
+    '<title>Борозда — отчёт «'+escapeHtml(c.n)+'»</title>\n'+
+    '<style>\n'+
+    'body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#111827;background:#fff;max-width:860px;margin:0 auto;padding:32px 24px}\n'+
+    'h1{font-size:24px;margin:0 0 8px;color:#065f46}\n'+
+    'h2{font-size:16px;margin:28px 0 10px;padding-top:14px;border-top:1px solid #e5e7eb}\n'+
+    'h2:first-of-type{border-top:none;padding-top:0}\n'+
+    '.meta{color:#6b7280;font-size:13px;margin-bottom:22px}\n'+
+    '.hero{border-left:4px solid;padding:14px 18px;margin:16px 0;border-radius:4px;background:#f9fafb}\n'+
+    '.hero.up{border-color:#16a34a;background:#f0fdf4}\n'+
+    '.hero.down{border-color:#dc2626;background:#fef2f2}\n'+
+    '.hero .big{font-size:26px;font-weight:700;margin-top:4px}\n'+
+    '.hero.up .big{color:#15803d}.hero.down .big{color:#b91c1c}\n'+
+    '.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}\n'+
+    '.tile{border:1px solid #e5e7eb;border-radius:6px;padding:10px 12px}\n'+
+    '.tile .k{color:#6b7280;font-size:12px}\n'+
+    '.tile .v{font-size:16px;font-weight:600;margin-top:2px}\n'+
+    'table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}\n'+
+    'th,td{padding:7px 10px;text-align:left;border-bottom:1px solid #e5e7eb;vertical-align:top}\n'+
+    'th{background:#f9fafb;color:#374151;font-weight:600}\n'+
+    'ul{padding-left:20px;margin:8px 0}\n'+
+    'li{margin:4px 0}\n'+
+    '.foot{margin-top:28px;padding-top:12px;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:12px}\n'+
+    '@media print{body{padding:0;max-width:none}h1,h2{color:#000}.hero{background:#f5f5f5!important}@page{margin:18mm}}\n'+
+    '</style>\n</head>\n<body>\n'+
+    '<h1>Борозда — отчёт о сезоне</h1>\n'+
+    '<div class="meta">Культура: <b>'+escapeHtml(c.n)+'</b> · Площадь: <b>'+nf(ans.area,0)+' га</b> · Дата отчёта: '+dateStr+'</div>\n'+
+
+    '<div class="hero '+(up?'up':'down')+'">\n'+
+      '<div style="color:#6b7280;font-size:12px">Изменение прибыли за сезон</div>\n'+
+      '<div class="big">'+smoney(r.delta)+(r.pct!==null?' ('+(r.delta>=0?'+':'')+nf(r.pct,0)+'%)':'')+'</div>\n'+
+    '</div>\n'+
+
+    '<h2>Ключевые показатели</h2>\n'+
+    '<div class="tiles">\n'+
+      '<div class="tile"><div class="k">Прибыль прошлого сезона</div><div class="v">'+money(r.prof0)+'</div></div>\n'+
+      '<div class="tile"><div class="k">Прибыль этого сезона</div><div class="v">'+money(r.prof1)+'</div></div>\n'+
+      '<div class="tile"><div class="k">Урожайность</div><div class="v">'+nf(r.y1,1)+' ц/га</div></div>\n'+
+      '<div class="tile"><div class="k">Безубыточная цена</div><div class="v">'+(r.pBE!==null?nf(r.pBE,0)+' ₽/ц':'–')+'</div></div>\n'+
+    '</div>\n'+
+
+    '<h2>Выручка, затраты и прибыль</h2>\n'+
+    '<table><thead><tr><th>Показатель</th><th>Прошлый сезон</th><th>Этот сезон</th></tr></thead><tbody>'+cmpRows+'</tbody></table>\n'+
+    chartHtml+
+
+    '<h2>Из чего сложилось изменение прибыли</h2>\n'+
+    '<table><thead><tr><th>Шаг</th><th>Значение</th></tr></thead><tbody>'+wfTable+'</tbody></table>\n'+
+
+    '<h2>Ответы на вопросы</h2>\n'+
+    '<table><thead><tr><th>Вопрос</th><th>Ответ</th></tr></thead><tbody>'+qaRows+'</tbody></table>\n'+
+
+    '<h2>Заключение</h2>\n'+
+    cc.text.map(t=>'<p>'+escapeHtml(t)+'</p>').join('')+
+    '<h3 style="font-size:14px;margin:14px 0 6px">Что можно сделать</h3>\n'+
+    '<ul>'+cc.recs.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')+'</ul>\n'+
+
+    '<div class="foot">Отчёт сформирован автоматически. Расчёты ориентировочные и не заменяют консультацию агронома и финансовый план хозяйства. Для сохранения в PDF откройте файл в браузере и выберите «Печать → Сохранить как PDF».</div>\n'+
+    '</body>\n</html>';
+}
+function downloadReport(r,cc){
+  if(!r)return;
+  const html=buildReport(r,cc);
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const dateStr=new Date().toISOString().slice(0,10);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='borozda-otchet-'+dateStr+'.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
 /* старт бота */
 start();
 
 })();
 </script>
 </body>
-  </html>
+</html>
