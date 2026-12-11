@@ -1,20 +1,26 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Борозда</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Одностраничный агрономический сайт в тёмно-зелёной теме: прогноз осадков по регионам с графиком, калькуляторы нормы высева, удобрений и суммы активных температур, календарь полевых работ и бот-анкета, который считает изменение прибыли хозяйства за сезон и рисует графики. Похож на агропортал или фермерский дашборд.">
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1812">
+<meta name="description" content="Борозда — агрономический портал: прогноз осадков по регионам, калькуляторы нормы высева, удобрений и суммы активных температур, календарь полевых работ и бот-расчёт прибыли хозяйства за сезон.">
+<title>Борозда — прогноз, нормы и прибыль хозяйства</title>
+<style>:root{color-scheme:dark}html,body{margin:0;background:#0b1812;color:#e6f0e8;font-family:system-ui,-apple-system,sans-serif}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
 <style>
 /* Раскладка: широкая шапка с бороздами, дальше секции-панели на тёмно-зелёном поле. Акцент один: цвет спелой пшеницы. */
 :root{
   --bg:#0b1812; --surface:#12261c; --surface2:#183226; --line:#254737; --grid:#1f3b2d; --axis:#3d6450;
   --text:#e6f0e8; --muted:#9bb5a5; --accent:#e0b552; --accent-ink:#17210f;
-  --s1:#338ced; --s2:#d28e05; --good:#0aac23; --good-text:#53c556; --bad:#dc3c3d; --bad-text:#f08486;
+  --s1:#4a9cbf; --s2:#d28e05; --good:#0aac23; --good-text:#53c556; --bad:#dc3c3d; --bad-text:#f08486;
   --f-display:'Unbounded','Golos Text',system-ui,sans-serif;
   --f-body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:dark;
+  --top-offset: calc(64px + env(safe-area-inset-top, 0px));
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:var(--top-offset)}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--f-body);-webkit-text-size-adjust:100%;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
@@ -48,6 +54,8 @@ a{color:inherit}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--axis)}
 .btn.ghost:hover{background:var(--surface)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn[disabled]:hover{filter:none}
 .hero-card{background:rgba(18,38,28,.92);border:1px solid var(--line);border-radius:14px;padding:20px}
 .hero-card .k{font-size:.85rem;color:var(--muted)}
 .hero-card .fig{font-size:clamp(2.6rem,9vw,3.4rem);font-weight:600;line-height:1.05;margin:6px 0 2px;letter-spacing:-.01em}
@@ -57,7 +65,7 @@ a{color:inherit}
 .hero-card li span:first-child{color:var(--muted)}
 
 /* секции */
-.section{padding-block:56px;scroll-margin-top:64px}
+.section{padding-block:56px;scroll-margin-top:var(--top-offset)}
 .section + .section{border-top:1px solid var(--line)}
 .sec-head{display:grid;gap:8px;margin-bottom:24px;max-width:62ch}
 .sec-head h2{font-size:clamp(1.35rem,3.2vw,1.9rem)}
@@ -94,7 +102,7 @@ select:hover,input[type=text]:hover{border-color:var(--axis)}
 .day .mm{font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
 .state{display:inline-flex;align-items:center;gap:6px;font-size:.85rem}
 .state.dry{color:var(--good-text)}
-.state.wet{color:#8fc0f6}
+.state.wet{color:#7cc0e0}
 .state svg{flex:none}
 
 /* графики */
@@ -155,7 +163,8 @@ th{color:var(--muted);font-weight:500}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--surface2);border:1px solid var(--axis);display:grid;place-items:center;flex:none}
 .bot-head .who{display:grid;line-height:1.25;min-width:0}
 .bot-head .who span{font-size:.85rem;color:var(--muted)}
-.bot-head .btn{margin-left:auto;padding:.45rem .8rem;font-size:.88rem}
+.bot-head .btn{padding:.45rem .8rem;font-size:.88rem}
+.bot-actions{margin-left:auto;display:flex;gap:6px}
 .progress{height:6px;border-radius:4px;background:var(--grid);overflow:hidden;margin-bottom:14px}
 .progress i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .3s}
 .chat{display:grid;gap:10px;align-content:start;max-height:340px;min-height:150px;overflow-y:auto;padding:4px 2px 4px 0}
@@ -167,13 +176,14 @@ th{color:var(--muted);font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:transparent;color:var(--text);border:1px solid var(--axis);border-radius:999px;padding:.55rem .95rem;font:500 .94rem var(--f-body);cursor:pointer}
 .chip:hover{background:var(--surface2);border-color:var(--accent)}
+.chip.selected{background:var(--surface2);border-color:var(--accent)}
 .numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .numrow .inwrap{display:flex;align-items:center;gap:8px;flex:1 1 200px;min-width:0}
 .numrow .unit{color:var(--muted);white-space:nowrap}
 .err{color:var(--bad-text);font-size:.88rem;min-height:1.2em;margin-top:6px}
 
 /* результат */
-.result{display:grid;gap:16px;margin-top:24px}
+.result{display:grid;gap:16px;margin-top:24px;scroll-margin-top:var(--top-offset)}
 .verdict{display:grid;gap:6px}
 .verdict .big{display:flex;align-items:center;gap:12px;font-size:clamp(2.4rem,8vw,3.4rem);font-weight:600;line-height:1.05;letter-spacing:-.01em;flex-wrap:wrap}
 .verdict .chipst{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:600;letter-spacing:0;padding:5px 11px;border-radius:999px;border:1px solid var(--axis)}
@@ -212,6 +222,8 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
   *{transition:none!important}
 }
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="wrap">
@@ -348,7 +360,10 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
       <div class="bot-head">
         <div class="avatar" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 26 26" fill="none"><path d="M13 23V11" stroke="#e0b552" stroke-width="2" stroke-linecap="round"/><path d="M13 14C13 9 9.5 6.5 5 6.5 5 11 7.5 14 13 14Z" fill="#53c556"/><path d="M13 11.5C13 7 16.5 4 21 4 21 8.5 18.5 11.5 13 11.5Z" fill="#0aac23"/></svg></div>
         <div class="who"><strong>Агроном-бот</strong><span>Вопрос <b id="qn">1</b> из <span id="qt">11</span></span></div>
-        <button type="button" class="btn ghost" id="restart">Начать заново</button>
+        <div class="bot-actions">
+          <button type="button" class="btn ghost" id="back" aria-label="Назад к предыдущему вопросу" disabled>←</button>
+          <button type="button" class="btn ghost" id="restart">Начать заново</button>
+        </div>
       </div>
       <div class="progress" aria-hidden="true"><i id="pbar"></i></div>
       <div class="chat" id="chat" aria-live="polite"></div>
@@ -379,7 +394,7 @@ const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const nf=(v,d=0)=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v).replace(/-/g,'−');
 const sg=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),0);
-const NB=' ';
+const NB=' ';
 const WD=['вс','пн','вт','ср','чт','пт','сб'];
 const MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const MN=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
@@ -498,6 +513,7 @@ function attachTips(host,getContent){
   host.addEventListener('pointerleave',hide);
   host.addEventListener('focusin',e=>{const m=e.target.closest('.col,.mark');if(m)show(m);});
   host.addEventListener('focusout',hide);
+  document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))hide();},true);
 }
 function vbar(x,w,y0,y1,r){
   const dy=Math.abs(y1-y0);
@@ -514,8 +530,16 @@ function hbar(xa,xb,yc,h,r,rl,rr){
 }
 function observe(el,fn){
   if(!window.ResizeObserver)return;
-  let last=el.clientWidth;
-  new ResizeObserver(()=>{const w=el.clientWidth;if(Math.abs(w-last)>1&&w>0){last=w;fn();}}).observe(el);
+  let last=el.clientWidth,pending=false;
+  new ResizeObserver(()=>{
+    if(pending)return;
+    pending=true;
+    requestAnimationFrame(()=>{
+      pending=false;
+      const w=el.clientWidth;
+      if(Math.abs(w-last)>1&&w>0){last=w;fn();}
+    });
+  }).observe(el);
 }
 
 /* ---------- прогноз осадков ---------- */
@@ -753,7 +777,8 @@ const Q=[
 ];
 $('#qt').textContent=Q.length;
 const chat=$('#chat'),chips=$('#chips'),numrow=$('#numrow'),numIn=$('#num'),errEl=$('#err'),answer=$('#answer');
-let step=0,ans={},busy=false,last=null,obsDone=false;
+const backBtn=$('#back');
+let step=0,ans={},busy=false,last=null,obsDone=false,sess=0;
 
 numIn.addEventListener('input',()=>{errEl.textContent='';});
 
@@ -766,27 +791,34 @@ function say(who,text,sub){
 function progress(){
   $('#pbar').style.width=(step/Q.length*100)+'%';
   $('#qn').textContent=Math.min(step+1,Q.length);
+  backBtn.disabled = step<=0 || step>=Q.length;
 }
-function ask(){
+function showAnswerUI(){
   const q=Q[step],c=ans.crop?CROPS[ans.crop]:null;
-  say('bot',q.q,q.hint&&c?q.hint(c):null);
   chips.innerHTML='';
   errEl.textContent='';
   if(q.t==='chips'){
     chips.hidden=false;
     numrow.hidden=true;
     q.opts().forEach(o=>{
-      const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.l;
+      const b=document.createElement('button');b.type='button';b.className='chip'+(ans[q.k]===o.v?' selected':'');
+      b.textContent=o.l;
       b.addEventListener('click',()=>submit(o.v,o.l));chips.appendChild(b);
     });
   }else{
     chips.hidden=true;
     numrow.hidden=false;
-    numIn.value=String(q.def(c,ans)).replace('.',',');
+    const prev = (q.k in ans) ? ans[q.k] : q.def(c,ans);
+    numIn.value=String(prev).replace('.',',');
     $('#unit').textContent=q.unit;
-    if(step>0)numIn.focus({preventScroll:true});
+    if(step>0)setTimeout(()=>numIn.focus({preventScroll:true}),reduce?0:20);
   }
   progress();
+}
+function ask(){
+  const q=Q[step],c=ans.crop?CROPS[ans.crop]:null;
+  say('bot',q.q,q.hint&&c?q.hint(c):null);
+  showAnswerUI();
 }
 function submit(v,label){
   if(busy)return;
@@ -796,20 +828,37 @@ function submit(v,label){
     label=nf(v,Number.isInteger(v)?0:2)+' '+q.unit;
   }
   ans[q.k]=v;say('user',label);step++;
-  if(step<Q.length){busy=true;setTimeout(()=>{busy=false;ask();},reduce?0:350);}
-  else finish();
+  if(step<Q.length){
+    busy=true;
+    const my=sess;
+    setTimeout(()=>{if(my!==sess)return;busy=false;ask();},reduce?0:350);
+  } else finish();
 }
 answer.addEventListener('submit',e=>{e.preventDefault();if(step<Q.length&&Q[step].t==='num')submit(parseNum(numIn.value));});
 function start(){
+  sess++;
   chat.innerHTML='';step=0;ans={};busy=false;last=null;
-  $('#result').hidden=true;$('#result').innerHTML='';
+  const r=$('#result');r.hidden=true;r.innerHTML='';
   answer.hidden=false;
   chips.hidden=true;
   numrow.hidden=true;
+  errEl.textContent='';
   ask();
   chat.scrollTop=0;
 }
 $('#restart').addEventListener('click',start);
+backBtn.addEventListener('click',()=>{
+  if(step<=0||busy)return;
+  sess++;
+  const r=$('#result');
+  if(!r.hidden){r.hidden=true;r.innerHTML='';answer.hidden=false;}
+  const msgs=Array.from(chat.children);
+  if(msgs.length>=1)msgs[msgs.length-1].remove();
+  if(msgs.length>=2)msgs[msgs.length-2].remove();
+  step--;
+  delete ans[Q[step].k];
+  showAnswerUI();
+});
 
 function finish(){
   progress();
@@ -827,7 +876,7 @@ function finish(){
 function conclude(a,r){
   const c=CROPS[a.crop],up=r.delta>=0;
   const lines=[];
-  let s1=up?'Прибыль хозяйства по культуре «'+c.n+'» вырастет на '+money(Math.abs(r.delta)):'Прибыль хозяйства по культуре «'+c.n+'» снизится на '+money(Math.abs(r.delta));
+  let s1=up?'По модели прибыль хозяйства по культуре «'+c.n+'» вырастет на '+money(Math.abs(r.delta)):'По модели прибыль хозяйства по культуре «'+c.n+'» снизится на '+money(Math.abs(r.delta));
   if(r.pct!==null)s1+=' ('+nf(Math.abs(r.pct),0)+'%) относительно прошлого сезона';
   s1+='. Итог сезона: '+money(r.prof1)+(r.prof1<0?', то есть убыток.':'.');
   lines.push(s1);
@@ -848,11 +897,12 @@ function conclude(a,r){
 function renderResult(r){
   const up=r.delta>=0,cc=conclude(ans,r);
   const arrow=up?'<path d="M7 12V2M3 6l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'<path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  const roi0 = r.cost0>0 ? nf(r.prof0/r.cost0*100,0)+'%' : '–';
   $('#result').innerHTML=
     '<div class="verdict"><div class="k muted">Изменение прибыли за сезон</div>'+
     '<div class="big"><span>'+smoney(r.delta)+'</span><span class="chipst '+(up?'up':'down')+'"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">'+arrow+'</svg>'+(up?'Рост':'Падение')+(r.pct!==null?' '+nf(Math.abs(r.pct),0)+'%':'')+'</span></div></div>'+
     '<div class="tiles">'+
-      '<div class="tile"><span class="k">Прибыль прошлого сезона</span><span class="v">'+money(r.prof0)+'</span><span class="d">Рентабельность '+nf(r.prof0/r.cost0*100,0)+'%</span></div>'+
+      '<div class="tile"><span class="k">Прибыль прошлого сезона</span><span class="v">'+money(r.prof0)+'</span><span class="d">Рентабельность '+roi0+'</span></div>'+
       '<div class="tile"><span class="k">Прибыль этого сезона</span><span class="v">'+money(r.prof1)+'</span><span class="d">Рентабельность '+(r.roi===null?'–':nf(r.roi,0)+'%')+'</span></div>'+
       '<div class="tile"><span class="k">Урожайность</span><span class="v">'+nf(r.y1,1)+' ц/га</span><span class="d">Было '+nf(r.y0,1)+' ц/га</span></div>'+
       '<div class="tile"><span class="k">Безубыточная цена</span><span class="v">'+(r.pBE===null?'–':nf(r.pBE,0)+' ₽/ц')+'</span><span class="d">Ожидаемая цена '+nf(r.p1,0)+' ₽/ц</span></div>'+
@@ -962,7 +1012,30 @@ function renderWaterfall(r){
     const fill=w.t?'var(--text)':flat?'var(--muted)':(d>=0?'var(--good-text)':'var(--bad-text)');
     g+='<text class="vlabel" x="'+lx+'" y="'+(yc+4)+'" text-anchor="'+anchor+'" style="fill:'+fill+'">'+txt+'</text>';
     if(i<rows.length-1){const cx=x(w.b),y1=yc+bh/2,y2=yc+rowH-bh/2;g+='<line class="conn" x1="'+cx+'" x2="'+cx+'" y1="'+y1+'" y2="'+y2+'"/>';}
-plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Каскад: вклад урожайности, цены и затрат в изменение прибыли">'+g+'</svg>';
+  });
+  plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Каскад: вклад урожайности, цены и затрат в изменение прибыли">'+g+'</svg>';
   $('#wfT').innerHTML='<thead><tr><th>Шаг</th><th>Значение</th></tr></thead><tbody>'+rows.map(w=>'<tr><td>'+w.n+'</td><td>'+(w.t?money(w.b):smoney(w.b-w.a))+'</td></tr>').join('')+'</tbody>';
 }
+
+function renderCharts(){
+  if(!last)return;
+  renderCompare(last);
+  renderWaterfall(last);
+}
+
+let resizeTimer=null;
+window.addEventListener('resize',()=>{
+  if(!last)return;
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    if(!$('#result').hidden)renderCharts();
+  },140);
+},{passive:true});
+
+/* старт бота */
+start();
+
 })();
+</script>
+</body>
+  </html>
