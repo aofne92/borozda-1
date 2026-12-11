@@ -962,8 +962,7 @@ function renderWaterfall(r){
     const fill=w.t?'var(--text)':flat?'var(--muted)':(d>=0?'var(--good-text)':'var(--bad-text)');
     g+='<text class="vlabel" x="'+lx+'" y="'+(yc+4)+'" text-anchor="'+anchor+'" style="fill:'+fill+'">'+txt+'</text>';
     if(i<rows.length-1){const cx=x(w.b),y1=yc+bh/2,y2=yc+rowH-bh/2;g+='<line class="conn" x1="'+cx+'" x2="'+cx+'" y1="'+y1+'" y2="'+y2+'"/>';}
-  });
-  plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Каскад: вклад урожайности, цены и затрат в изменение прибыли">'+g+'</svg>';
-$('#wfT').innerHTML='<thead><tr><th>Шаг</th><th>Значение</th></tr></thead><tbody>'+rows.map(w=>'<tr><td>'+w.n+'</td><td>'+(w.t?money(w.b):smoney(w.b-w.a))+'</td></tr>').join('')+'</tbody>';
+plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Каскад: вклад урожайности, цены и затрат в изменение прибыли">'+g+'</svg>';
+  $('#wfT').innerHTML='<thead><tr><th>Шаг</th><th>Значение</th></tr></thead><tbody>'+rows.map(w=>'<tr><td>'+w.n+'</td><td>'+(w.t?money(w.b):smoney(w.b-w.a))+'</td></tr>').join('')+'</tbody>';
 }
 })();
