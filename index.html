@@ -192,7 +192,13 @@ th{color:var(--muted);font-weight:500}
 .concl p{margin:8px 0}
 .concl ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* подвал */
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.88rem}
+.footer-content{display:flex;flex-direction:column;gap:12px}
+.footer-author{display:flex;flex-direction:column;gap:4px}
+.footer-author a{color:var(--accent);text-decoration:none}
+.footer-author a:hover{text-decoration:underline}
 
 @media (max-width:899px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px}
@@ -368,7 +374,13 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 </main>
 
 <footer>
-  <div class="wrap">Борозда. Расчёты ориентировочные и не заменяют консультацию агронома и финансовый план хозяйства.</div>
+  <div class="wrap footer-content">
+    <div>Борозда. Расчёты ориентировочные и не заменяют консультацию агронома и финансовый план хозяйства.</div>
+    <div class="footer-author">
+      <span>Автор: Хузин Арсений Вадимович</span>
+      <span>Связь: <a href="mailto:isonomic762@mail.ru">isonomic762@mail.ru</a></span>
+    </div>
+  </div>
 </footer>
 
 <script>
