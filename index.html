@@ -1,14 +1,9 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1812">
-<meta name="description" content="Борозда — агрономический портал: прогноз осадков, калькуляторы норм, карта регионов, календарь работ и бот-расчёт прибыли.">
-<title>Борозда — прогноз, нормы и прибыль хозяйства</title>
-<style>:root{color-scheme:dark}html,body{margin:0;background:#0b1812;color:#e6f0e8;font-family:system-ui,-apple-system,sans-serif}</style>
+<title>Борозда</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Одностраничный агрономический сайт в тёмно-зелёной теме: кликабельная карта районов с прогнозом осадков, погодные предупреждения (заморозки, ветер, ливни, жара), калькуляторы нормы высева, удобрений и суммы активных температур, календарь полевых работ и бот-анкета, который считает изменение прибыли хозяйства, структуру затрат, точку безубыточности и прогноз на следующий сезон с учётом инфляции. Похож на агропортал или фермерский дашборд.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
 <style>
+/* Раскладка: широкая шапка с бороздами, дальше секции-панели на тёмно-зелёном поле. Акцент один: цвет спелой пшеницы. */
 :root{
   --bg:#0b1812; --surface:#12261c; --surface2:#183226; --line:#254737; --grid:#1f3b2d; --axis:#3d6450;
   --text:#e6f0e8; --muted:#9bb5a5; --accent:#e0b552; --accent-ink:#17210f;
@@ -18,12 +13,11 @@
   --f-display:'Unbounded','Golos Text',system-ui,sans-serif;
   --f-body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:dark;
-  --top-offset: calc(96px + env(safe-area-inset-top, 0px));
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:var(--top-offset)}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--f-body);-webkit-text-size-adjust:100%;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--f-body);-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
 h1,h2{font-family:var(--f-display);line-height:1.15}
@@ -34,15 +28,18 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* Шапка */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .3s ease,opacity .3s ease}
-.top.hide{transform:translateY(-100%);opacity:0}
-.top .wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-block:12px}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:1.15rem;flex:none}
-.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-width:0}
-.nav a{text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:8px;font-size:.95rem;white-space:nowrap;transition:background .2s,color .2s}
+/* шапка */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);transition:transform .25s ease}
+.top.hide{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.top{transition:none}}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:1.05rem}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:.95rem}
 .nav a:hover{background:var(--surface);color:var(--text)}
 
+/* первый экран */
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0f2218 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
 .furrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .furrows path{fill:none;stroke:#1d4030;stroke-width:1.4}
@@ -55,7 +52,6 @@ a{color:inherit}
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--axis)}
 .btn.ghost:hover{background:var(--surface)}
-.btn[disabled]{opacity:.35;cursor:not-allowed}.btn[disabled]:hover{filter:none}
 .hero-card{background:rgba(18,38,28,.92);border:1px solid var(--line);border-radius:14px;padding:20px}
 .hero-card .k{font-size:.85rem;color:var(--muted)}
 .hero-card .fig{font-size:clamp(2.6rem,9vw,3.4rem);font-weight:600;line-height:1.05;margin:6px 0 2px;letter-spacing:-.01em}
@@ -64,7 +60,8 @@ a{color:inherit}
 .hero-card li{display:flex;justify-content:space-between;gap:12px}
 .hero-card li span:first-child{color:var(--muted)}
 
-.section{padding-block:56px;scroll-margin-top:var(--top-offset)}
+/* секции */
+.section{padding-block:56px;scroll-margin-top:64px}
 .section + .section{border-top:1px solid var(--line)}
 .sec-head{display:grid;gap:8px;margin-bottom:24px;max-width:62ch}
 .sec-head h2{font-size:clamp(1.35rem,3.2vw,1.9rem)}
@@ -72,17 +69,20 @@ a{color:inherit}
 .panel h3{margin-bottom:4px}
 .panel > .muted.sub{font-size:.92rem;margin-bottom:14px}
 
+/* поля */
 .field{display:grid;gap:5px;min-width:0}
 .field span{font-size:.82rem;color:var(--muted)}
 select,input[type=text]{width:100%;min-width:0;background:#0e1f16;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.62rem .7rem;font:16px var(--f-body)}
 select:hover,input[type=text]:hover{border-color:var(--axis)}
-.filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-bottom:16px}
+.filters .field{min-width:min(100%,260px)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{background:transparent;color:var(--muted);border:0;padding:.62rem .95rem;font:500 .95rem var(--f-body);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--surface2);color:var(--text)}
 .badge{font-size:.82rem;color:var(--muted);padding:6px 10px;border:1px solid var(--line);border-radius:999px}
 .badge.live{color:var(--good-text);border-color:#1d5a2c}
 
+/* прогноз */
 .forecast-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
 .stat-list{display:grid;gap:16px;align-content:start}
 .stat .k{font-size:.85rem;color:var(--muted)}
@@ -101,6 +101,7 @@ select:hover,input[type=text]:hover{border-color:var(--axis)}
 .state.wet{color:#8fc0f6}
 .state svg{flex:none}
 
+/* графики */
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart-title{font-size:.95rem;font-weight:600;margin-bottom:8px}
@@ -113,19 +114,23 @@ select:hover,input[type=text]:hover{border-color:var(--axis)}
 .col,.mark{outline:none;cursor:default}
 .col:focus-visible .hit,.mark:focus-visible .hit{stroke:var(--accent);stroke-width:1.5;fill:rgba(255,255,255,.04)}
 .bar{fill:var(--s1)}
-.bar.s2{fill:var(--s2)}.bar.s1{fill:var(--s1)}.bar.s3{fill:var(--s3)}
-.bar.up{fill:var(--good)}.bar.down{fill:var(--bad)}
+.bar.s2{fill:var(--s2)}
+.bar.s1{fill:var(--s1)}
+.bar.up{fill:var(--good)}
+.bar.down{fill:var(--bad)}
 .col.on .bar,.mark.on .bar{filter:brightness(1.28)}
 .conn{stroke:var(--axis);stroke-width:1}
 .tip{position:absolute;z-index:5;pointer-events:none;background:#0b1812;border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.45);width:max-content;max-width:230px}
 .tip .h{font-weight:600;margin-bottom:3px}
 .tip .r{display:flex;align-items:center;gap:7px}
 .tip .key{width:10px;height:3px;border-radius:2px;flex:none}
-.tip .r b{font-weight:600}.tip .r span{color:var(--muted)}.tip .n{color:var(--muted);margin-top:3px}
+.tip .r b{font-weight:600}
+.tip .r span{color:var(--muted)}
+.tip .n{color:var(--muted);margin-top:3px}
 .legend{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted)}
 .legend li{display:flex;align-items:center;gap:7px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
-.sw.s1{background:var(--s1)}.sw.s2{background:var(--s2)}.sw.s3{background:var(--s3)}.sw.up{background:var(--good)}.sw.down{background:var(--bad)}
+.sw.s1{background:var(--s1)}.sw.s2{background:var(--s2)}.sw.up{background:var(--good)}.sw.down{background:var(--bad)}
 .tableview{margin-top:12px;font-size:.9rem}
 .tableview summary{cursor:pointer;color:var(--muted);padding:4px 0}
 .tscroll{overflow-x:auto;margin-top:8px}
@@ -133,6 +138,7 @@ table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:
 th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);font-weight:500}
 
+/* инструменты */
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:12px 0}
 .out{margin-top:6px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:.95rem}
@@ -148,6 +154,7 @@ th{color:var(--muted);font-weight:500}
 .cal li.now{background:var(--surface2);border-color:var(--axis)}
 .cal li.now .when{color:var(--accent);font-weight:600}
 
+/* бот */
 .bot-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--surface2);border:1px solid var(--axis);display:grid;place-items:center;flex:none}
 .bot-head .who{display:grid;line-height:1.25;min-width:0}
@@ -169,13 +176,14 @@ th{color:var(--muted);font-weight:500}
 .numrow .unit{color:var(--muted);white-space:nowrap}
 .err{color:var(--bad-text);font-size:.88rem;min-height:1.2em;margin-top:6px}
 
+/* результат */
 .result{display:grid;gap:16px;margin-top:24px}
 .verdict{display:grid;gap:6px}
 .verdict .big{display:flex;align-items:center;gap:12px;font-size:clamp(2.4rem,8vw,3.4rem);font-weight:600;line-height:1.05;letter-spacing:-.01em;flex-wrap:wrap}
 .verdict .chipst{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:600;letter-spacing:0;padding:5px 11px;border-radius:999px;border:1px solid var(--axis)}
 .verdict .chipst.up{color:var(--good-text);border-color:#1d5a2c}
 .verdict .chipst.down{color:var(--bad-text);border-color:#6a2a2b}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:2px;min-width:0}
 .tile .k{font-size:.84rem;color:var(--muted)}
 .tile .v{font-size:1.4rem;font-weight:600;line-height:1.2}
@@ -185,7 +193,24 @@ th{color:var(--muted);font-weight:500}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.88rem}
 
-/* Специфичные блоки */
+@media (max-width:899px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px}
+  .forecast-grid{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:600px){.daystrip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1000px){.daystrip{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:480px){
+  .panel{padding:16px}
+  .msg{max-width:94%}
+  .cal li{grid-template-columns:78px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* карта, предупреждения, новые графики */
 .map-grid,.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .map-grid{margin-bottom:16px}
 .map-bg{fill:#0e1f16;stroke:var(--line)}
@@ -214,12 +239,13 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 .pill.lvl2{color:var(--crit-text);border-color:#7a3031}
 .wd{font-size:.92rem;margin-top:2px;font-variant-numeric:tabular-nums}
 .wt{font-size:.88rem;color:var(--muted);margin-top:2px}
-
+.bar.s3{fill:var(--s3)}
+.sw.s3{background:var(--s3)}
 .arc{stroke:var(--surface);stroke-width:2}
 .mark.on .arc{filter:brightness(1.25)}
 .mark:focus-visible .arc{stroke:var(--accent);stroke-width:2.5}
-.donutwrap{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:center}
-#dn{width:100%;max-width:240px;margin-inline:auto}
+.donutwrap{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:20px;align-items:center}
+#dn{width:100%;max-width:260px;margin-inline:auto}
 .dleg{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.93rem;min-width:0}
 .dleg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:0 10px;align-items:center}
 .dleg .pc{font-variant-numeric:tabular-nums}
@@ -231,51 +257,15 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 .xf{outline:none}
 .xf:focus-visible .hit{stroke:var(--accent);stroke-width:1.5}
 .xhit{cursor:crosshair}
-#be .plot{touch-action:pan-y}
-
-@media (max-width:899px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:36px}
-  .forecast-grid{grid-template-columns:minmax(0,1fr)}
-  .tools{grid-template-columns:minmax(0,1fr)}
-  .duo{grid-template-columns:minmax(0,1fr)}
-  .donutwrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:left}
-  .dleg{width:100%}
+@media (min-width:900px){
+  .map-grid,.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:600px){
-  .daystrip{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (min-width:1000px){
-  .daystrip{grid-template-columns:repeat(8,minmax(0,1fr))}
-}
-@media (max-width:600px){
-  .top .wrap{padding-block:10px;gap:6px}
-  .brand{font-size:1.05rem}
-  .nav a{padding:4px 10px;font-size:0.85rem}
-  .tiles{grid-template-columns:repeat(2,1fr)}
-  .tile{padding:10px}
-  .tile .v{font-size:1.2rem}
-  .actions .btn{flex:1;justify-content:center}
-}
-@media (max-width:400px){
-  .tiles{grid-template-columns:1fr}
-  .nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding-bottom:4px}
-}
-@media (max-width:480px){
-  .panel{padding:16px}
-  .msg{max-width:94%}
-  .cal li{grid-template-columns:78px minmax(0,1fr)}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .top{transition:none}
-  *{transition:none!important}
+@media (max-width:560px){
+  .donutwrap{grid-template-columns:minmax(0,1fr)}
 }
 </style>
-</head>
-<body>
 
-<header class="top" id="top-header">
+<header class="top">
   <div class="wrap">
     <a class="brand" href="#top-hero" aria-label="Борозда, на главную">
       <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 23V11" stroke="#e0b552" stroke-width="2" stroke-linecap="round"/><path d="M13 14C13 9 9.5 6.5 5 6.5 5 11 7.5 14 13 14Z" fill="#53c556"/><path d="M13 11.5C13 7 16.5 4 21 4 21 8.5 18.5 11.5 13 11.5Z" fill="#0aac23"/></svg>
@@ -467,752 +457,923 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 (function(){
 'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-  
-  /* ---------- Скрытие шапки при скролле ---------- */
-  const topHeader = document.getElementById('top-header');
-  let scrollTimeout;
-  let isScrolling = false;
+/* ---------- утилиты ---------- */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const nf=(v,d=0)=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v).replace(/-/g,'−');
+const sg=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),0);
+const NB=' ';
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+const MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const MN=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+function plural(n,f){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b===1)return f[0];if(b>=2&&b<=4)return f[1];return f[2];}
+function niceStep(raw){const e=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/e;const n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;return n*e;}
+function scale(min,max,count){
+  if(max<=min){max=min+1;}
+  const step=niceStep((max-min)/count);
+  const lo=Math.floor(min/step+1e-9)*step, hi=Math.ceil(max/step-1e-9)*step;
+  const ticks=[];
+  for(let v=lo;v<=hi+step/2;v+=step){ticks.push(+(Math.round(v/step)*step).toFixed(6));}
+  return {lo:+lo.toFixed(6),hi:+hi.toFixed(6),ticks:ticks,step:step};
+}
+const decFor=step=>{if(Math.abs(step-Math.round(step))<1e-6)return 0;if(Math.abs(step*10-Math.round(step*10))<1e-6)return 1;return 2;};
+function unitFor(maxAbs){return maxAbs>=1e6?{d:1e6,u:'млн ₽'}:maxAbs>=1e3?{d:1e3,u:'тыс. ₽'}:{d:1,u:'₽'};}
+function money(v){
+  const a=Math.abs(v);
+  if(a>=1e6)return nf(v/1e6,2)+NB+'млн'+NB+'₽';
+  if(a>=1e3)return nf(v/1e3,0)+NB+'тыс.'+NB+'₽';
+  return nf(v,0)+NB+'₽';
+}
+const smoney=v=>(v>0?'+':'')+money(v);
+function parseNum(s){const v=Number(String(s).replace(/\s/g,'').replace(/\u2212/g,'-').replace(',','.'));return isFinite(v)&&String(s).trim()!==''?v:NaN;}
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      if (!isScrolling) {
-        topHeader.classList.add('hide');
-        isScrolling = true;
-      }
-    } else {
-      topHeader.classList.remove('hide');
-    }
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(() => {
-      topHeader.classList.remove('hide');
-      isScrolling = false;
-    }, 400);
-  }, { passive: true });
-
-  /* ---------- утилиты ---------- */
-  const $=s=>document.querySelector(s);
-  const $$=s=>Array.from(document.querySelectorAll(s));
-  const nf=(v,d=0)=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v).replace(/-/g,'−');
-  const sg=v=>(v>0?'+':v<0?'−':'')+nf(Math.abs(v),0);
-  const NB=' ';
-  const WD=['вс','пн','вт','ср','чт','пт','сб'];
-  const MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
-  const MN=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
-  function plural(n,f){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b===1)return f[0];if(b>=2&&b<=4)return f[1];return f[2];}
-  function niceStep(raw){const e=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/e;const n=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10;return n*e;}
-  function scale(min,max,count){
-    if(max<=min){max=min+1;}
-    const step=niceStep((max-min)/count);
-    const lo=Math.floor(min/step+1e-9)*step, hi=Math.ceil(max/step-1e-9)*step;
-    const ticks=[];
-    for(let v=lo;v<=hi+step/2;v+=step){ticks.push(+(Math.round(v/step)*step).toFixed(6));}
-    return {lo:+lo.toFixed(6),hi:+hi.toFixed(6),ticks:ticks,step:step};
-  }
-  const decFor=step=>{if(Math.abs(step-Math.round(step))<1e-6)return 0;if(Math.abs(step*10-Math.round(step*10))<1e-6)return 1;return 2;};
-  function unitFor(maxAbs){return maxAbs>=1e6?{d:1e6,u:'млн ₽'}:maxAbs>=1e3?{d:1e3,u:'тыс. ₽'}:{d:1,u:'₽'};}
-  function money(v){
-    const a=Math.abs(v);
-    if(a>=1e6)return nf(v/1e6,2)+NB+'млн'+NB+'₽';
-    if(a>=1e3)return nf(v/1e3,0)+NB+'тыс.'+NB+'₽';
-    return nf(v,0)+NB+'₽';
-  }
-  const smoney=v=>(v>0?'+':'')+money(v);
-  function parseNum(s){const v=Number(String(s).replace(/\s/g,'').replace(/\u2212/g,'-').replace(',','.'));return isFinite(v)&&String(s).trim()!==''?v:NaN;}
-  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- данные и расчёт ---------- */
-  const CROPS={
-    wheat:{n:'Озимая пшеница',y:45,p:1500,c:38000,sens:.6,heat:1,norm:5,mts:40,rem:[3.3,1.2,2.2],fix:0,sat:1600,satR:'1500–1800',cs:[12,28,12,20,18,10]},
-    barley:{n:'Ячмень',y:36,p:1300,c:32000,sens:.55,heat:1,norm:4.5,mts:42,rem:[2.8,1.1,2],fix:0,sat:1500,satR:'1300–1700',cs:[12,26,10,22,18,12]},
-    sun:{n:'Подсолнечник',y:25,p:3200,c:42000,sens:.35,heat:.7,norm:.06,mts:60,rem:[5.5,2.4,15],fix:0,sat:2700,satR:'2400–3000',cs:[18,18,12,18,20,14]},
-    corn:{n:'Кукуруза на зерно',y:65,p:1200,c:55000,sens:.7,heat:1.3,norm:.065,mts:280,rem:[2.6,1,2.4],fix:0,sat:2600,satR:'2200–2900',cs:[20,26,10,18,16,10]},
-    soy:{n:'Соя',y:22,p:3000,c:36000,sens:.65,heat:1.1,norm:.5,mts:150,rem:[6.8,1.5,2.4],fix:.7,sat:2400,satR:'2000–2800',cs:[22,10,18,18,20,12]},
-    rape:{n:'Рапс',y:26,p:3400,c:46000,sens:.6,heat:1,norm:1,mts:4.5,rem:[5.5,2.4,4.5],fix:0,sat:1900,satR:'1700–2100',cs:[14,28,16,18,14,10]}
+/* ---------- данные и расчёт ---------- */
+//CALC-START
+const CROPS={
+  wheat:{n:'Озимая пшеница',y:45,p:1500,c:38000,sens:.6,heat:1,norm:5,mts:40,rem:[3.3,1.2,2.2],fix:0,sat:1600,satR:'1500–1800',cs:[12,28,12,20,18,10]},
+  barley:{n:'Ячмень',y:36,p:1300,c:32000,sens:.55,heat:1,norm:4.5,mts:42,rem:[2.8,1.1,2],fix:0,sat:1500,satR:'1300–1700',cs:[12,26,10,22,18,12]},
+  sun:{n:'Подсолнечник',y:25,p:3200,c:42000,sens:.35,heat:.7,norm:.06,mts:60,rem:[5.5,2.4,15],fix:0,sat:2700,satR:'2400–3000',cs:[18,18,12,18,20,14]},
+  corn:{n:'Кукуруза на зерно',y:65,p:1200,c:55000,sens:.7,heat:1.3,norm:.065,mts:280,rem:[2.6,1,2.4],fix:0,sat:2600,satR:'2200–2900',cs:[20,26,10,18,16,10]},
+  soy:{n:'Соя',y:22,p:3000,c:36000,sens:.65,heat:1.1,norm:.5,mts:150,rem:[6.8,1.5,2.4],fix:.7,sat:2400,satR:'2000–2800',cs:[22,10,18,18,20,12]},
+  rape:{n:'Рапс',y:26,p:3400,c:46000,sens:.6,heat:1,norm:1,mts:4.5,rem:[5.5,2.4,4.5],fix:0,sat:1900,satR:'1700–2100',cs:[14,28,16,18,14,10]}
+};
+const CSN=['Семена','Удобрения','Защита растений','Топливо и техника','Труд и аренда','Прочее'];
+function yieldFactor(c,dev,heat,loss){
+  const s=c.sens;
+  let f;
+  if(dev<0)f=s*dev/100;
+  else if(dev<=20)f=.25*s*dev/100;
+  else f=.25*s*.2-.5*s*(dev-20)/100;
+  const h=[0,.06,.15][heat]*c.heat;
+  return Math.max(0,(1+f)*(1-h)*(1-loss/100));
+}
+function calc(a){
+  const c=CROPS[a.crop];
+  const k=yieldFactor(c,a.dev,a.heat,a.loss);
+  const y1=a.yn*k;
+  const c1=a.c0*(1+a.g/100);
+  const rev0=a.area*a.y0*a.p0, cost0=a.area*a.c0, prof0=rev0-cost0;
+  const rev1=a.area*y1*a.p1, cost1=a.area*c1, prof1=rev1-cost1;
+  const eY=a.area*(y1-a.y0)*a.p0;
+  const eP=a.area*y1*(a.p1-a.p0);
+  const eC=-(cost1-cost0);
+  const delta=prof1-prof0;
+  /* следующий сезон: обычная погода, потери от болезней как в этом сезоне */
+  const y2=a.yn*(1-a.loss/100);
+  const p2=a.p1*(1+a.pg/100);
+  const c2=c1*(1+a.inf/100);
+  const rev2=a.area*y2*p2, cost2=a.area*c2, prof2=rev2-cost2;
+  const e2Y=a.area*(y2-y1)*a.p1;
+  const e2P=a.area*y2*(p2-a.p1);
+  const e2C=-(cost2-cost1);
+  const pHold=y2>0?(c2+(y1*a.p1-c1))/y2:null;
+  return {
+    area:a.area,k:k,y0:a.y0,y1:y1,y2:y2,p0:a.p0,p1:a.p1,p2:p2,c0:a.c0,c1:c1,c2:c2,
+    rev0:rev0,rev1:rev1,rev2:rev2,cost0:cost0,cost1:cost1,cost2:cost2,prof0:prof0,prof1:prof1,prof2:prof2,
+    eY:eY,eP:eP,eC:eC,delta:delta,
+    e2Y:e2Y,e2P:e2P,e2C:e2C,d2:prof2-prof1,pHold:pHold,
+    pct:prof0!==0?delta/Math.abs(prof0)*100:null,
+    pBE:y1>0?c1/y1:null,pBE2:y2>0?c2/y2:null,yBE:a.p1>0?c1/a.p1:null,
+    margin:(y1>0&&a.p1>0)?(a.p1-c1/y1)/a.p1*100:null,
+    roi:cost1>0?prof1/cost1*100:null
   };
-  const CSN=['Семена','Удобрения','Защита растений','Топливо и техника','Труд и аренда','Прочее'];
-  function yieldFactor(c,dev,heat,loss){
-    const s=c.sens;
-    let f;
-    if(dev<0)f=s*dev/100;
-    else if(dev<=20)f=.25*s*dev/100;
-    else f=.25*s*.2-.5*s*(dev-20)/100;
-    const h=[0,.06,.15][heat]*c.heat;
-    return Math.max(0,(1+f)*(1-h)*(1-loss/100));
+}
+//CALC-END
+
+const CAL={
+  wheat:[[8,9,'Основная обработка почвы, подготовка семян'],[9,10,'Посев в оптимальные сроки для района'],[11,3,'Зимний покой: снегозадержание, контроль состояния посевов'],[3,4,'Весенняя подкормка азотом после возобновления вегетации'],[5,6,'Фунгициды, защита от вредителей, контроль сорняков'],[7,8,'Уборка и подготовка паров']],
+  barley:[[3,4,'Раннее закрытие влаги, предпосевная обработка, посев'],[5,6,'Гербициды и защита от болезней'],[7,8,'Уборка'],[9,11,'Зяблевая обработка почвы']],
+  sun:[[3,4,'Закрытие влаги, предпосевная культивация'],[4,5,'Посев при прогреве почвы до 8–10 °C'],[5,6,'Гербициды, борьба с сорняками'],[6,7,'Междурядные обработки, защита от болезней'],[9,10,'Десикация и уборка при влажности семян около 10%'],[10,12,'Глубокая зяблевая обработка']],
+  corn:[[4,5,'Предпосевная обработка, посев при прогреве почвы до 10–12 °C'],[5,6,'Гербициды'],[6,7,'Подкормка азотом в фазе 6–8 листьев'],[7,8,'Контроль кукурузного мотылька'],[9,11,'Уборка и сушка зерна'],[11,12,'Осенняя обработка почвы']],
+  soy:[[4,5,'Предпосевная обработка, инокуляция семян'],[5,6,'Посев при прогреве почвы до 10–12 °C'],[6,7,'Гербициды, междурядные обработки'],[7,8,'Контроль клопов и паутинного клеща'],[9,10,'Уборка при влажности зерна 14–16%'],[10,12,'Лущение стерни, зяблевая обработка']],
+  rape:[[8,9,'Подготовка почвы и посев озимого рапса'],[11,3,'Зимний покой: контроль состояния посевов'],[3,4,'Подкормка азотом и серой'],[5,6,'Защита от цветоеда и стеблевых долгоносиков'],[7,8,'Уборка']]
+};
+
+/* ---------- фон героя: борозды ---------- */
+(function(){
+  let s='';const vx=860,vy=-130;
+  for(let i=-8;i<=24;i++){const x=i*66;s+='<path d="M'+x+' 560 Q '+((x+vx)/2+24)+' 260 '+vx+' '+vy+'"/>';}
+  $('#furrows').innerHTML=s;
+})();
+
+/* ---------- подсказки на графиках ---------- */
+function attachTips(host,getContent){
+  const tip=host.querySelector('.tip');
+  let cur=null;
+  function hide(){tip.hidden=true;if(cur){cur.classList.remove('on');cur=null;}}
+  function show(el){
+    const c=getContent(el);
+    if(!c){hide();return;}
+    if(cur&&cur!==el)cur.classList.remove('on');
+    cur=el;el.classList.add('on');
+    tip.textContent='';
+    const h=document.createElement('div');h.className='h';h.textContent=c.head;tip.appendChild(h);
+    (c.rows||[]).forEach(r=>{
+      const d=document.createElement('div');d.className='r';
+      if(r.key){const k=document.createElement('i');k.className='key';k.style.background=r.key;d.appendChild(k);}
+      const b=document.createElement('b');b.textContent=r.val;d.appendChild(b);
+      if(r.label){const s=document.createElement('span');s.textContent=r.label;d.appendChild(s);}
+      tip.appendChild(d);
+    });
+    if(c.note){const n=document.createElement('div');n.className='n';n.textContent=c.note;tip.appendChild(n);}
+    tip.hidden=false;
+    const hr=host.getBoundingClientRect(),tr=el.getBoundingClientRect();
+    const w=tip.offsetWidth,hh=tip.offsetHeight;
+    let left=tr.left-hr.left+tr.width/2;
+    left=Math.min(Math.max(left,w/2),Math.max(w/2,host.clientWidth-w/2));
+    let top=tr.top-hr.top-hh-8;
+    if(top<0)top=tr.bottom-hr.top+8;
+    tip.style.left=(left-w/2)+'px';
+    tip.style.top=top+'px';
   }
-  function calc(a){
-    const c=CROPS[a.crop];
-    const k=yieldFactor(c,a.dev,a.heat,a.loss);
-    const y1=a.yn*k;
-    const c1=a.c0*(1+a.g/100);
-    const rev0=a.area*a.y0*a.p0, cost0=a.area*a.c0, prof0=rev0-cost0;
-    const rev1=a.area*y1*a.p1, cost1=a.area*c1, prof1=rev1-cost1;
-    const eY=a.area*(y1-a.y0)*a.p0;
-    const eP=a.area*y1*(a.p1-a.p0);
-    const eC=-(cost1-cost0);
-    const delta=prof1-prof0;
-    const y2=a.yn*(1-a.loss/100);
-    const p2=a.p1*(1+a.pg/100);
-    const c2=c1*(1+a.inf/100);
-    const rev2=a.area*y2*p2, cost2=a.area*c2, prof2=rev2-cost2;
-    const e2Y=a.area*(y2-y1)*a.p1;
-    const e2P=a.area*y2*(p2-a.p1);
-    const e2C=-(cost2-cost1);
-    const pHold=y2>0?(c2+(y1*a.p1-c1))/y2:null;
-    return {
-      area:a.area,k:k,y0:a.y0,y1:y1,y2:y2,p0:a.p0,p1:a.p1,p2:p2,c0:a.c0,c1:c1,c2:c2,
-      rev0:rev0,rev1:rev1,rev2:rev2,cost0:cost0,cost1:cost1,cost2:cost2,prof0:prof0,prof1:prof1,prof2:prof2,
-      eY:eY,eP:eP,eC:eC,delta:delta,
-      e2Y:e2Y,e2P:e2P,e2C:e2C,d2:prof2-prof1,pHold:pHold,
-      pct:prof0!==0?delta/Math.abs(prof0)*100:null,
-      pBE:y1>0?c1/y1:null,pBE2:y2>0?c2/y2:null,yBE:a.p1>0?c1/a.p1:null,
-      margin:(y1>0&&a.p1>0)?(a.p1-c1/y1)/a.p1*100:null,
-      roi:cost1>0?prof1/cost1*100:null
+  host.addEventListener('pointermove',e=>{const m=e.target.closest('.col,.mark');if(m&&host.contains(m))show(m);else hide();});
+  host.addEventListener('pointerdown',e=>{const m=e.target.closest('.col,.mark');if(m&&host.contains(m))show(m);});
+  host.addEventListener('pointerleave',hide);
+  host.addEventListener('focusin',e=>{const m=e.target.closest('.col,.mark');if(m)show(m);});
+  host.addEventListener('focusout',hide);
+}
+function vbar(x,w,y0,y1,r){
+  const dy=Math.abs(y1-y0);
+  if(dy<0.5)return 'M'+x+' '+y0+'H'+(x+w);
+  r=Math.min(r,dy/2,w/2);
+  const s=y1<y0?1:-1;
+  return 'M'+x+' '+y0+'V'+(y1+s*r)+'Q'+x+' '+y1+' '+(x+r)+' '+y1+'H'+(x+w-r)+'Q'+(x+w)+' '+y1+' '+(x+w)+' '+(y1+s*r)+'V'+y0+'Z';
+}
+function hbar(xa,xb,yc,h,r,rl,rr){
+  const t=yc-h/2;
+  r=Math.min(r,(xb-xa)/2,h/2);
+  const a=rl?r:0,b=rr?r:0;
+  return 'M'+(xa+a)+' '+t+'H'+(xb-b)+'Q'+xb+' '+t+' '+xb+' '+(t+b)+'V'+(t+h-b)+'Q'+xb+' '+(t+h)+' '+(xb-b)+' '+(t+h)+'H'+(xa+a)+'Q'+xa+' '+(t+h)+' '+xa+' '+(t+h-a)+'V'+(t+a)+'Q'+xa+' '+t+' '+(xa+a)+' '+t+'Z';
+}
+function observe(el,fn){
+  if(!window.ResizeObserver)return;
+  let last=el.clientWidth;
+  new ResizeObserver(()=>{const w=el.clientWidth;if(Math.abs(w-last)>1&&w>0){last=w;fn();}}).observe(el);
+}
+
+/* ---------- прогноз осадков ---------- */
+const REGIONS=[
+  {id:1,n:'Краснодарский край',s:'Краснодар',lat:45.04,lon:38.98,dt:6,x:70,y:258},
+  {id:2,n:'Ставропольский край',s:'Ставрополь',lat:45.04,lon:41.97,dt:3,x:182,y:232},
+  {id:3,n:'Ростовская область',s:'Ростов',lat:47.23,lon:39.72,dt:4,x:104,y:176},
+  {id:4,n:'Воронежская область',s:'Воронеж',lat:51.66,lon:39.2,dt:0,x:130,y:92},
+  {id:5,n:'Курская область',s:'Курск',lat:51.73,lon:36.19,dt:0,x:62,y:64},
+  {id:6,n:'Татарстан',s:'Татарстан',lat:55.79,lon:49.12,dt:-2,x:250,y:56},
+  {id:7,n:'Алтайский край',s:'Алтай',lat:53.35,lon:83.76,dt:-5,x:356,y:244},
+  {id:8,n:'Новосибирская область',s:'Новосибирск',lat:55.03,lon:82.92,dt:-6,x:392,y:132}
+];
+const fs={region:REGIONS[0],n:14,cache:{},stamp:null};
+const curData=()=>fs.cache[fs.region.id];
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function demoDays(region){
+  const base=new Date();base.setHours(0,0,0,0);
+  const rnd=mulberry32(region.id*9973+Math.floor(base.getTime()/864e5));
+  const mm=[-8,-7,-1,7,14,18,20,19,13,6,-1,-6];
+  let wet=rnd()<.4;const out=[];
+  for(let i=0;i<14;i++){
+    const d=new Date(base);d.setDate(base.getDate()+i);
+    const mean=mm[d.getMonth()]+region.dt+(rnd()-.5)*5;
+    wet=rnd()<(wet?.55:.3);
+    const amt=wet?Math.max(.3,Math.round(-Math.log(1-rnd()*.98)*32)/10):0;
+    const gust=Math.round((5+rnd()*8+(wet?4:0))*10)/10;
+    out.push({date:d,mm:amt,prob:wet?Math.round(55+rnd()*40):Math.round(rnd()*30),tmax:Math.round(mean+3+rnd()*2),tmin:Math.round(mean-4-rnd()*2),gust:gust});
+  }
+  return out;
+}
+REGIONS.forEach(r=>{fs.cache[r.id]={days:demoDays(r),live:false};});
+
+async function liveAll(){
+  const url='https://api.open-meteo.com/v1/forecast?latitude='+REGIONS.map(r=>r.lat).join(',')+'&longitude='+REGIONS.map(r=>r.lon).join(',')+'&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&wind_speed_unit=ms&timezone=auto&forecast_days=14';
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),6000);
+  try{
+    const r=await fetch(url,{signal:ctrl.signal});
+    if(!r.ok)throw new Error('http');
+    const j=await r.json(),arr=Array.isArray(j)?j:[j];
+    if(arr.length!==REGIONS.length)throw new Error('shape');
+    return arr.map(o=>{
+      const d=o.daily;if(!d||!d.time)throw new Error('shape');
+      return d.time.map((s,i)=>{
+        const p=s.split('-').map(Number);
+        return {date:new Date(p[0],p[1]-1,p[2]),mm:d.precipitation_sum[i]||0,prob:d.precipitation_probability_max?d.precipitation_probability_max[i]||0:0,tmax:Math.round(d.temperature_2m_max[i]),tmin:Math.round(d.temperature_2m_min[i]),gust:d.wind_gusts_10m_max?d.wind_gusts_10m_max[i]||0:0};
+      });
+    });
+  }finally{clearTimeout(t);}
+}
+const isDry=d=>d.mm<1;
+const kind=d=>d.tmax<=0?'снег':'дождь';
+const dlabel=d=>WD[d.date.getDay()]+', '+d.date.getDate()+' '+MS[d.date.getMonth()];
+function dryWindow(days){
+  let best={len:0,from:0},cur=0,from=0;
+  days.forEach((d,i)=>{
+    if(isDry(d)){if(cur===0)from=i;cur++;if(cur>best.len)best={len:cur,from:from};}else cur=0;
+  });
+  return best;
+}
+function icon(name){
+  if(name==='ok')return '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(name==='snow')return '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1.8 4l10.4 6M1.8 10l10.4-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  return '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5C7 1.5 2.8 6 2.8 8.7a4.2 4.2 0 0 0 8.4 0C11.2 6 7 1.5 7 1.5Z" fill="currentColor"/></svg>';
+}
+
+/* ---------- погодные предупреждения ---------- */
+//WARN-START
+const WARN={
+  frost:{n:'Заморозок',tip:'Опасно для всходов, цветения и прогретого посева. Отложите сев теплолюбивых культур.'},
+  cold:{n:'Сильный мороз',tip:'Озимые без снежного покрова могут вымерзнуть. Проверьте снегозадержание и состояние посевов.'},
+  wind:{n:'Сильный ветер',tip:'Не опрыскивайте посевы. Возможны полегание и пыльные бури на пахоте.'},
+  rain:{n:'Сильный дождь',tip:'Техника не выйдет в поле, возможны эрозия и смыв удобрений.'},
+  snow:{n:'Сильный снегопад',tip:'Проверьте подъездные пути и кровли складов, перенесите перевозки.'},
+  heat:{n:'Жара',tip:'Риск для цветения и налива зерна. Работы лучше планировать на утро и вечер.'}
+};
+function warnings(days){
+  const map={};
+  days.forEach(d=>{
+    const mo=d.date.getMonth()+1,grow=mo>=4&&mo<=10;
+    const add=(t,lvl,txt,v)=>{
+      const w=map[t]||(map[t]={type:t,lvl:0,days:[],peak:null});
+      w.lvl=Math.max(w.lvl,lvl);w.days.push(d);
+      if(!w.peak||v>w.peak.v)w.peak={v:v,txt:txt};
     };
-  }
-
-  const CAL={
-    wheat:[[8,9,'Основная обработка почвы, подготовка семян'],[9,10,'Посев в оптимальные сроки для района'],[11,3,'Зимний покой: снегозадержание, контроль состояния посевов'],[3,4,'Весенняя подкормка азотом после возобновления вегетации'],[5,6,'Фунгициды, защита от вредителей, контроль сорняков'],[7,8,'Уборка и подготовка паров']],
-    barley:[[3,4,'Раннее закрытие влаги, предпосевная обработка, посев'],[5,6,'Гербициды и защита от болезней'],[7,8,'Уборка'],[9,11,'Зяблевая обработка почвы']],
-    sun:[[3,4,'Закрытие влаги, предпосевная культивация'],[4,5,'Посев при прогреве почвы до 8–10 °C'],[5,6,'Гербициды, борьба с сорняками'],[6,7,'Междурядные обработки, защита от болезней'],[9,10,'Десикация и уборка при влажности семян около 10%'],[10,12,'Глубокая зяблевая обработка']],
-    corn:[[4,5,'Предпосевная обработка, посев при прогреве почвы до 10–12 °C'],[5,6,'Гербициды'],[6,7,'Подкормка азотом в фазе 6–8 листьев'],[7,8,'Контроль кукурузного мотылька'],[9,11,'Уборка и сушка зерна'],[11,12,'Осенняя обработка почвы']],
-    soy:[[4,5,'Предпосевная обработка, инокуляция семян'],[5,6,'Посев при прогреве почвы до 10–12 °C'],[6,7,'Гербициды, междурядные обработки'],[7,8,'Контроль клопов и паутинного клеща'],[9,10,'Уборка при влажности зерна 14–16%'],[10,12,'Лущение стерни, зяблевая обработка']],
-    rape:[[8,9,'Подготовка почвы и посев озимого рапса'],[11,3,'Зимний покой: контроль состояния посевов'],[3,4,'Подкормка азотом и серой'],[5,6,'Защита от цветоеда и стеблевых долгоносиков'],[7,8,'Уборка']]
-  };
-
-  /* ---------- фон героя: борозды ---------- */
-  (function(){
-    let s='';const vx=860,vy=-130;
-    for(let i=-8;i<=24;i++){const x=i*66;s+='<path d="M'+x+' 560 Q '+((x+vx)/2+24)+' 260 '+vx+' '+vy+'"/>';}
-    $('#furrows').innerHTML=s;
-  })();
-
-  /* ---------- подсказки на графиках ---------- */
-  function attachTips(host,getContent){
-    const tip=host.querySelector('.tip');
-    let cur=null;
-    function hide(){tip.hidden=true;if(cur){cur.classList.remove('on');cur=null;}}
-    function show(el){
-      const c=getContent(el);
-      if(!c){hide();return;}
-      if(cur&&cur!==el)cur.classList.remove('on');
-      cur=el;el.classList.add('on');
-      tip.textContent='';
-      const h=document.createElement('div');h.className='h';h.textContent=c.head;tip.appendChild(h);
-      (c.rows||[]).forEach(r=>{
-        const d=document.createElement('div');d.className='r';
-        if(r.key){const k=document.createElement('i');k.className='key';k.style.background=r.key;d.appendChild(k);}
-        const b=document.createElement('b');b.textContent=r.val;d.appendChild(b);
-        if(r.label){const s=document.createElement('span');s.textContent=r.label;d.appendChild(s);}
-        tip.appendChild(d);
-      });
-      if(c.note){const n=document.createElement('div');n.className='n';n.textContent=c.note;tip.appendChild(n);}
-      tip.hidden=false;
-      const hr=host.getBoundingClientRect(),tr=el.getBoundingClientRect();
-      const w=tip.offsetWidth,hh=tip.offsetHeight;
-      let left=tr.left-hr.left+tr.width/2;
-      left=Math.min(Math.max(left,w/2),Math.max(w/2,host.clientWidth-w/2));
-      let top=tr.top-hr.top-hh-8;
-      if(top<0)top=tr.bottom-hr.top+8;
-      tip.style.left=(left-w/2)+'px';
-      tip.style.top=top+'px';
-    }
-    host.addEventListener('pointermove',e=>{const m=e.target.closest('.col,.mark');if(m&&host.contains(m))show(m);else hide();});
-    host.addEventListener('pointerdown',e=>{const m=e.target.closest('.col,.mark');if(m&&host.contains(m))show(m);});
-    host.addEventListener('pointerleave',hide);
-    host.addEventListener('focusin',e=>{const m=e.target.closest('.col,.mark');if(m)show(m);});
-    host.addEventListener('focusout',hide);
-    document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))hide();},true);
-  }
-  function vbar(x,w,y0,y1,r){
-    const dy=Math.abs(y1-y0);
-    if(dy<0.5)return 'M'+x+' '+y0+'H'+(x+w);
-    r=Math.min(r,dy/2,w/2);
-    const s=y1<y0?1:-1;
-    return 'M'+x+' '+y0+'V'+(y1+s*r)+'Q'+x+' '+y1+' '+(x+r)+' '+y1+'H'+(x+w-r)+'Q'+(x+w)+' '+y1+' '+(x+w)+' '+(y1+s*r)+'V'+y0+'Z';
-  }
-  function hbar(xa,xb,yc,h,r,rl,rr){
-    const t=yc-h/2;
-    r=Math.min(r,(xb-xa)/2,h/2);
-    const a=rl?r:0,b=rr?r:0;
-    return 'M'+(xa+a)+' '+t+'H'+(xb-b)+'Q'+xb+' '+t+' '+xb+' '+(t+b)+'V'+(t+h-b)+'Q'+xb+' '+(t+h)+' '+(xb-b)+' '+(t+h)+'H'+(xa+a)+'Q'+xa+' '+(t+h)+' '+xa+' '+(t+h-a)+'V'+(t+a)+'Q'+xa+' '+t+' '+(xa+a)+' '+t+'Z';
-  }
-  function observe(el,fn){
-    if(!window.ResizeObserver)return;
-    let last=el.clientWidth,pending=false;
-    new ResizeObserver(()=>{
-      if(pending)return;
-      pending=true;
-      requestAnimationFrame(()=>{
-        pending=false;
-        const w=el.clientWidth;
-        if(Math.abs(w-last)>1&&w>0){last=w;fn();}
-      });
-    }).observe(el);
-  }
-
-  /* ---------- прогноз осадков ---------- */
-  const REGIONS=[
-    {id:1,n:'Краснодарский край',s:'Краснодар',lat:45.04,lon:38.98,dt:6,x:70,y:258},
-    {id:2,n:'Ставропольский край',s:'Ставрополь',lat:45.04,lon:41.97,dt:3,x:182,y:232},
-    {id:3,n:'Ростовская область',s:'Ростов',lat:47.23,lon:39.72,dt:4,x:104,y:176},
-    {id:4,n:'Воронежская область',s:'Воронеж',lat:51.66,lon:39.2,dt:0,x:130,y:92},
-    {id:5,n:'Курская область',s:'Курск',lat:51.73,lon:36.19,dt:0,x:62,y:64},
-    {id:6,n:'Татарстан',s:'Татарстан',lat:55.79,lon:49.12,dt:-2,x:250,y:56},
-    {id:7,n:'Алтайский край',s:'Алтай',lat:53.35,lon:83.76,dt:-5,x:356,y:244},
-    {id:8,n:'Новосибирская область',s:'Новосибирск',lat:55.03,lon:82.92,dt:-6,x:392,y:132}
-  ];
-  const fs={region:REGIONS[0],n:14,cache:{},stamp:null};
-  const curData=()=>fs.cache[fs.region.id];
-
-  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-  function demoDays(region){
-    const base=new Date();base.setHours(0,0,0,0);
-    const rnd=mulberry32(region.id*9973+Math.floor(base.getTime()/864e5));
-    const mm=[-8,-7,-1,7,14,18,20,19,13,6,-1,-6];
-    let wet=rnd()<.4;const out=[];
-    for(let i=0;i<14;i++){
-      const d=new Date(base);d.setDate(base.getDate()+i);
-      const mean=mm[d.getMonth()]+region.dt+(rnd()-.5)*5;
-      wet=rnd()<(wet?.55:.3);
-      const amt=wet?Math.max(.3,Math.round(-Math.log(1-rnd()*.98)*32)/10):0;
-      const gust=Math.round((5+rnd()*8+(wet?4:0))*10)/10;
-      out.push({date:d,mm:amt,prob:wet?Math.round(55+rnd()*40):Math.round(rnd()*30),tmax:Math.round(mean+3+rnd()*2),tmin:Math.round(mean-4-rnd()*2),gust:gust});
-    }
-    return out;
-  }
-  REGIONS.forEach(r=>{fs.cache[r.id]={days:demoDays(r),live:false};});
-
-  async function liveAll(){
-    const url='https://api.open-meteo.com/v1/forecast?latitude='+REGIONS.map(r=>r.lat).join(',')+'&longitude='+REGIONS.map(r=>r.lon).join(',')+'&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&wind_speed_unit=ms&timezone=auto&forecast_days=14';
-    const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),6000);
-    try{
-      const r=await fetch(url,{signal:ctrl.signal});
-      if(!r.ok)throw new Error('http');
-      const j=await r.json(),arr=Array.isArray(j)?j:[j];
-      if(arr.length!==REGIONS.length)throw new Error('shape');
-      return arr.map(o=>{
-        const d=o.daily;if(!d||!d.time)throw new Error('shape');
-        return d.time.map((s,i)=>{
-          const p=s.split('-').map(Number);
-          return {date:new Date(p[0],p[1]-1,p[2]),mm:d.precipitation_sum[i]||0,prob:d.precipitation_probability_max?d.precipitation_probability_max[i]||0:0,tmax:Math.round(d.temperature_2m_max[i]),tmin:Math.round(d.temperature_2m_min[i]),gust:d.wind_gusts_10m_max?d.wind_gusts_10m_max[i]||0:0};
-        });
-      });
-    }finally{clearTimeout(t);}
-  }
-  const isDry=d=>d.mm<1;
-  const kind=d=>d.tmax<=0?'снег':'дождь';
-  const dlabel=d=>WD[d.date.getDay()]+', '+d.date.getDate()+' '+MS[d.date.getMonth()];
-  function dryWindow(days){
-    let best={len:0,from:0},cur=0,from=0;
-    days.forEach((d,i)=>{
-      if(isDry(d)){if(cur===0)from=i;cur++;if(cur>best.len)best={len:cur,from:from};}else cur=0;
-    });
-    return best;
-  }
-  function icon(name){
-    if(name==='ok')return '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    if(name==='snow')return '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1.8 4l10.4 6M1.8 10l10.4-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-    return '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5C7 1.5 2.8 6 2.8 8.7a4.2 4.2 0 0 0 8.4 0C11.2 6 7 1.5 7 1.5Z" fill="currentColor"/></svg>';
-  }
-
-  /* ---------- погодные предупреждения ---------- */
-  const WARN={
-    frost:{n:'Заморозок',tip:'Опасно для всходов, цветения и прогретого посева. Отложите сев теплолюбивых культур.'},
-    cold:{n:'Сильный мороз',tip:'Озимые без снежного покрова могут вымерзнуть. Проверьте снегозадержание и состояние посевов.'},
-    wind:{n:'Сильный ветер',tip:'Не опрыскивайте посевы. Возможны полегание и пыльные бури на пахоте.'},
-    rain:{n:'Сильный дождь',tip:'Техника не выйдет в поле, возможны эрозия и смыв удобрений.'},
-    snow:{n:'Сильный снегопад',tip:'Проверьте подъездные пути и кровли складов, перенесите перевозки.'},
-    heat:{n:'Жара',tip:'Риск для цветения и налива зерна. Работы лучше планировать на утро и вечер.'}
-  };
-  function warnings(days){
-    const map={};
-    days.forEach(d=>{
-      const mo=d.date.getMonth()+1,grow=mo>=4&&mo<=10;
-      const add=(t,lvl,txt,v)=>{
-        const w=map[t]||(map[t]={type:t,lvl:0,days:[],peak:null});
-        w.lvl=Math.max(w.lvl,lvl);w.days.push(d);
-        if(!w.peak||v>w.peak.v)w.peak={v:v,txt:txt};
-      };
-      if(grow&&d.tmin<=0)add('frost',d.tmin<=-3?2:1,'до '+sg(d.tmin)+' °C',-d.tmin);
-      if(d.tmin<=-25)add('cold',d.tmin<=-30?2:1,'до '+sg(d.tmin)+' °C',-d.tmin);
-      if(d.gust>=15)add('wind',d.gust>=20?2:1,'порывы до '+nf(d.gust,0)+' м/с',d.gust);
-      if(d.mm>=10&&d.tmax<=0)add('snow',d.mm>=20?2:1,nf(d.mm,0)+' мм осадков за сутки',d.mm);
-      else if(d.mm>=15)add('rain',d.mm>=30?2:1,nf(d.mm,0)+' мм за сутки',d.mm);
-      if(d.tmax>=30)add('heat',d.tmax>=35?2:1,'до '+sg(d.tmax)+' °C',d.tmax);
-    });
-    return Object.keys(map).map(k=>map[k]).sort((a,b)=>b.lvl-a.lvl||a.days[0].date-b.days[0].date);
-  }
-  function dateList(days){
-    const parts=[];let cur=null;
-    days.forEach(d=>{
-      const mo=d.date.getMonth();
-      if(cur&&cur.mo===mo)cur.d.push(d.date.getDate());else{cur={mo:mo,d:[d.date.getDate()]};parts.push(cur);}
-    });
-    return parts.map(p=>p.d.join(', ')+' '+MS[p.mo]).join('; ');
-  }
-  function wicon(t){
-    const a='<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-    if(t==='frost'||t==='snow')return a+'<path d="M9 2v14M3 5.5l12 7M3 12.5l12-7"/></svg>';
-    if(t==='cold')return a+'<path d="M7 10.5V4a2 2 0 0 1 4 0v6.5a3.6 3.6 0 1 1-4 0Z"/></svg>';
-    if(t==='wind')return a+'<path d="M2 7h8.5a2.3 2.3 0 1 0-2.3-2.3M2 11h11.5a2.3 2.3 0 1 1-2.3 2.3"/></svg>';
-    if(t==='rain')return a+'<path d="M9 2C9 2 4 8 4 11a5 5 0 0 0 10 0C14 8 9 2 9 2Z"/></svg>';
-    return a+'<circle cx="9" cy="9" r="3.4"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4"/></svg>';
-  }
-  const LVL={1:'Внимание',2:'Опасно'};
-  function renderWarn(){
-    const days=curData().days.slice(0,fs.n);
-    const w=warnings(days);
-    $('#warn-sub').textContent=fs.region.n+', ближайшие '+fs.n+' '+plural(fs.n,['день','дня','дней'])+'.';
-    const ul=$('#warns');
-    if(!w.length){
-      ul.innerHTML='<li class="warn ok"><span class="wi">'+icon('ok').replace('width="14" height="14"','width="20" height="20"')+'</span><div><div class="wh"><b>Опасных явлений не ожидается</b></div><div class="wt">Заморозков, сильного ветра, ливней и жары в этот период нет.</div></div></li>';
-    }else{
-      ul.innerHTML=w.map(x=>'<li class="warn lvl'+x.lvl+'"><span class="wi">'+wicon(x.type)+'</span><div><div class="wh"><b>'+WARN[x.type].n+'</b><span class="pill lvl'+x.lvl+'">'+LVL[x.lvl]+'</span></div><div class="wd">'+dateList(x.days)+' · '+x.peak.txt+'</div><div class="wt">'+WARN[x.type].tip+'</div></div></li>').join('');
-    }
-  }
-
-  /* ---------- прогноз осадков ---------- */
-  function renderRain(){
-    const host=$('#rain'),plot=host.querySelector('.plot');
-    const days=curData().days.slice(0,fs.n);
-    if(!days.length||!host.clientWidth)return;
-    const W=Math.max(280,host.clientWidth),H=270,m={l:38,r:8,t:20,b:50};
-    const pw=W-m.l-m.r,ph=H-m.t-m.b;
-    const maxV=Math.max.apply(null,days.map(d=>d.mm));
-    const sc=scale(0,Math.max(maxV,1),4);
-    const y=v=>m.t+ph-(v-sc.lo)/(sc.hi-sc.lo)*ph;
-    const slot=pw/days.length,bw=Math.min(24,slot-4);
-    let g='';
-    sc.ticks.forEach(t=>{const yy=y(t);g+='<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+yy+'" y2="'+yy+'"/><text class="tick" x="'+(m.l-6)+'" y="'+(yy+4)+'" text-anchor="end">'+nf(t,decFor(sc.step))+'</text>';});
-    g+='<line class="axis" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
-    let mi=-1;if(maxV>0)days.forEach((d,i)=>{if(mi<0||d.mm>days[mi].mm)mi=i;});
-    days.forEach((d,i)=>{
-      const cx=m.l+slot*i+slot/2,x=cx-bw/2,top=y(d.mm);
-      const lab=dlabel(d)+': '+nf(d.mm,1)+' мм';
-      g+='<g class="col" tabindex="0" data-i="'+i+'" role="img" aria-label="'+lab+'"><rect class="hit" x="'+(m.l+slot*i)+'" y="'+m.t+'" width="'+slot+'" height="'+ph+'"/>';
-      if(d.mm>0)g+='<path class="bar" d="'+vbar(x,bw,y(0),top,4)+'"/>';
-      g+='</g>';
-      const by=H-m.b+16;
-      g+='<text class="tick" x="'+cx+'" y="'+by+'" text-anchor="middle">'+d.date.getDate()+'</text><text class="tick" x="'+cx+'" y="'+(by+12)+'" text-anchor="middle">'+WD[d.date.getDay()]+'</text>';
-      if(i===0||d.date.getDate()===1)g+='<text class="tick" x="'+cx+'" y="'+(by+24)+'" text-anchor="middle">'+MS[d.date.getMonth()]+'</text>';
-    });
-    if(mi>=0){const d=days[mi],cx=m.l+slot*mi+slot/2;g+='<text class="vlabel" x="'+cx+'" y="'+(y(d.mm)-6)+'" text-anchor="middle">'+nf(d.mm,1)+'</text>';}
-    if(maxV===0)g+='<text class="lab" x="'+(m.l+pw/2)+'" y="'+(m.t+ph/2)+'" text-anchor="middle">Осадков не ожидается</text>';
-    plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Столбчатая диаграмма осадков по дням">'+g+'</svg>';
-  }
-  attachTips($('#rain'),el=>{
-    const d=curData().days[+el.dataset.i];if(!d)return null;
-    return {head:dlabel(d),rows:[{key:'var(--s1)',val:nf(d.mm,1)+' мм',label:d.mm<1?'сухо':kind(d)}],note:'Вероятность '+d.prob+'%, '+sg(d.tmin)+'…'+sg(d.tmax)+' °C, порывы до '+nf(d.gust,0)+' м/с'};
+    if(grow&&d.tmin<=0)add('frost',d.tmin<=-3?2:1,'до '+sg(d.tmin)+' °C',-d.tmin);
+    if(d.tmin<=-25)add('cold',d.tmin<=-30?2:1,'до '+sg(d.tmin)+' °C',-d.tmin);
+    if(d.gust>=15)add('wind',d.gust>=20?2:1,'порывы до '+nf(d.gust,0)+' м/с',d.gust);
+    if(d.mm>=10&&d.tmax<=0)add('snow',d.mm>=20?2:1,nf(d.mm,0)+' мм осадков за сутки',d.mm);
+    else if(d.mm>=15)add('rain',d.mm>=30?2:1,nf(d.mm,0)+' мм за сутки',d.mm);
+    if(d.tmax>=30)add('heat',d.tmax>=35?2:1,'до '+sg(d.tmax)+' °C',d.tmax);
   });
-  observe($('#rain'),renderRain);
-
-  /* ---------- карта районов ---------- */
-  function renderMap(focusId){
-    const host=$('#map'),plot=host.querySelector('.plot');
-    const rows=REGIONS.map(r=>{const d=fs.cache[r.id].days.slice(0,fs.n);return {r:r,mm:d.reduce((s,x)=>s+x.mm,0),w:warnings(d)};});
-    const mx=Math.max(1,Math.max.apply(null,rows.map(x=>x.mm)));
-    let g='<rect class="map-bg" x="0.5" y="0.5" width="479" height="319" rx="12"/>';
-    for(let i=0;i<7;i++){const x0=-40+i*80;g+='<path class="map-furrow" d="M'+x0+' 330Q'+(x0+140)+' 160 '+(x0+300)+' -10"/>';}
-    g+='<path d="M452 44V22M446 28l6-7 6 7" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text class="compass" x="452" y="58" text-anchor="middle">С</text>';
-    rows.forEach(o=>{
-      const r=o.r,rad=12+12*Math.sqrt(o.mm/mx),sel=r.id===fs.region.id;
-      const wl=o.w.length?Math.max.apply(null,o.w.map(x=>x.lvl)):0;
-      g+='<g class="mark'+(sel?' sel':'')+'" tabindex="0" role="button" aria-pressed="'+sel+'" data-id="'+r.id+'" aria-label="'+r.n+': '+nf(o.mm,1)+' мм осадков, предупреждений '+o.w.length+'">'+
-        '<circle class="hit" cx="'+r.x+'" cy="'+r.y+'" r="'+(rad+10)+'"/>'+
-        '<circle class="bub" cx="'+r.x+'" cy="'+r.y+'" r="'+rad.toFixed(1)+'"/>'+
-        '<circle cx="'+r.x+'" cy="'+r.y+'" r="2.5" fill="'+(sel?'var(--accent)':'var(--s1)')+'"/>'+
-        '<text class="mname'+(sel?' sel':'')+'" x="'+r.x+'" y="'+(r.y+rad+15)+'" text-anchor="middle">'+r.s+'</text>'+
-        '<text class="mval" x="'+r.x+'" y="'+(r.y+rad+29)+'" text-anchor="middle">'+nf(o.mm,0)+' мм</text>';
-      if(wl){
-        const bx=r.x+rad*.75,by=r.y-rad*.75;
-        g+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="9" fill="'+(wl===2?'var(--crit)':'var(--warn)')+'" stroke="var(--surface)" stroke-width="2"/>'+
-          '<text x="'+bx.toFixed(1)+'" y="'+(by+4).toFixed(1)+'" text-anchor="middle" style="font-size:12px;font-weight:700;fill:'+(wl===2?'#fff':'#0b0b0b')+'">'+o.w.length+'</text>';
-      }
-      g+='</g>';
-    });
-    plot.innerHTML='<svg viewBox="0 0 480 320" role="group" aria-label="Схема районов: размер круга показывает осадки за период, число на значке показывает предупреждения">'+g+'</svg>';
-    if(focusId){const el=plot.querySelector('[data-id="'+focusId+'"]');if(el)el.focus({preventScroll:true});}
-  }
-  attachTips($('#map'),el=>{
-    const id=+el.dataset.id,r=REGIONS.find(x=>x.id===id);if(!r)return null;
-    const d=fs.cache[id].days.slice(0,fs.n),mm=d.reduce((s,x)=>s+x.mm,0),w=warnings(d);
-    return {head:r.n,rows:[{key:'var(--s1)',val:nf(mm,1)+' мм',label:'за '+fs.n+' '+plural(fs.n,['день','дня','дней'])}],note:w.length?'Предупреждения: '+w.map(x=>WARN[x.type].n.toLowerCase()).join(', '):'Предупреждений нет'};
+  return Object.keys(map).map(k=>map[k]).sort((a,b)=>b.lvl-a.lvl||a.days[0].date-b.days[0].date);
+}
+//WARN-END
+function dateList(days){
+  const parts=[];let cur=null;
+  days.forEach(d=>{
+    const mo=d.date.getMonth();
+    if(cur&&cur.mo===mo)cur.d.push(d.date.getDate());else{cur={mo:mo,d:[d.date.getDate()]};parts.push(cur);}
   });
+  return parts.map(p=>p.d.join(', ')+' '+MS[p.mo]).join('; ');
+}
+function wicon(t){
+  const a='<svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  if(t==='frost'||t==='snow')return a+'<path d="M9 2v14M3 5.5l12 7M3 12.5l12-7"/></svg>';
+  if(t==='cold')return a+'<path d="M7 10.5V4a2 2 0 0 1 4 0v6.5a3.6 3.6 0 1 1-4 0Z"/></svg>';
+  if(t==='wind')return a+'<path d="M2 7h8.5a2.3 2.3 0 1 0-2.3-2.3M2 11h11.5a2.3 2.3 0 1 1-2.3 2.3"/></svg>';
+  if(t==='rain')return a+'<path d="M9 2C9 2 4 8 4 11a5 5 0 0 0 10 0C14 8 9 2 9 2Z"/></svg>';
+  return a+'<circle cx="9" cy="9" r="3.4"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4"/></svg>';
+}
+const LVL={1:'Внимание',2:'Опасно'};
+function renderWarn(){
+  const days=curData().days.slice(0,fs.n);
+  const w=warnings(days);
+  $('#warn-sub').textContent=fs.region.n+', ближайшие '+fs.n+' '+plural(fs.n,['день','дня','дней'])+'.';
+  const ul=$('#warns');
+  if(!w.length){
+    ul.innerHTML='<li class="warn ok"><span class="wi">'+icon('ok').replace('width="14" height="14"','width="20" height="20"')+'</span><div><div class="wh"><b>Опасных явлений не ожидается</b></div><div class="wt">Заморозков, сильного ветра, ливней и жары в этот период нет.</div></div></li>';
+  }else{
+    ul.innerHTML=w.map(x=>'<li class="warn lvl'+x.lvl+'"><span class="wi">'+wicon(x.type)+'</span><div><div class="wh"><b>'+WARN[x.type].n+'</b><span class="pill lvl'+x.lvl+'">'+LVL[x.lvl]+'</span></div><div class="wd">'+dateList(x.days)+' · '+x.peak.txt+'</div><div class="wt">'+WARN[x.type].tip+'</div></div></li>').join('');
+  }
+}
 
-  /* ---------- сборка прогноза ---------- */
-  function renderForecastUI(){
-    const cd=curData(),days=cd.days.slice(0,fs.n);
-    const total=days.reduce((s,d)=>s+d.mm,0);
-    const wet=days.filter(d=>!isDry(d)).length;
-    const dw=dryWindow(days);
-    let dwTxt='нет',dwD='Каждый день ожидаются осадки';
-    if(dw.len>0){
-      const a=days[dw.from].date,b=days[dw.from+dw.len-1].date;
-      dwTxt=dw.len+NB+plural(dw.len,['день','дня','дней']);
-      dwD=dw.len===1?a.getDate()+' '+MS[a.getMonth()]:a.getDate()+' '+MS[a.getMonth()]+' – '+b.getDate()+' '+MS[b.getMonth()];
+/* ---------- прогноз осадков ---------- */
+function renderRain(){
+  const host=$('#rain'),plot=host.querySelector('.plot');
+  const days=curData().days.slice(0,fs.n);
+  if(!days.length||!host.clientWidth)return;
+  const W=Math.max(280,host.clientWidth),H=270,m={l:38,r:8,t:20,b:50};
+  const pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const maxV=Math.max.apply(null,days.map(d=>d.mm));
+  const sc=scale(0,Math.max(maxV,1),4);
+  const y=v=>m.t+ph-(v-sc.lo)/(sc.hi-sc.lo)*ph;
+  const slot=pw/days.length,bw=Math.min(24,slot-4);
+  let g='';
+  sc.ticks.forEach(t=>{const yy=y(t);g+='<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+yy+'" y2="'+yy+'"/><text class="tick" x="'+(m.l-6)+'" y="'+(yy+4)+'" text-anchor="end">'+nf(t,decFor(sc.step))+'</text>';});
+  g+='<line class="axis" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
+  let mi=-1;if(maxV>0)days.forEach((d,i)=>{if(mi<0||d.mm>days[mi].mm)mi=i;});
+  days.forEach((d,i)=>{
+    const cx=m.l+slot*i+slot/2,x=cx-bw/2,top=y(d.mm);
+    const lab=dlabel(d)+': '+nf(d.mm,1)+' мм';
+    g+='<g class="col" tabindex="0" data-i="'+i+'" role="img" aria-label="'+lab+'"><rect class="hit" x="'+(m.l+slot*i)+'" y="'+m.t+'" width="'+slot+'" height="'+ph+'"/>';
+    if(d.mm>0)g+='<path class="bar" d="'+vbar(x,bw,y(0),top,4)+'"/>';
+    g+='</g>';
+    const by=H-m.b+16;
+    g+='<text class="tick" x="'+cx+'" y="'+by+'" text-anchor="middle">'+d.date.getDate()+'</text><text class="tick" x="'+cx+'" y="'+(by+12)+'" text-anchor="middle">'+WD[d.date.getDay()]+'</text>';
+    if(i===0||d.date.getDate()===1)g+='<text class="tick" x="'+cx+'" y="'+(by+24)+'" text-anchor="middle">'+MS[d.date.getMonth()]+'</text>';
+  });
+  if(mi>=0){const d=days[mi],cx=m.l+slot*mi+slot/2;g+='<text class="vlabel" x="'+cx+'" y="'+(y(d.mm)-6)+'" text-anchor="middle">'+nf(d.mm,1)+'</text>';}
+  if(maxV===0)g+='<text class="lab" x="'+(m.l+pw/2)+'" y="'+(m.t+ph/2)+'" text-anchor="middle">Осадков не ожидается</text>';
+  plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Столбчатая диаграмма осадков по дням">'+g+'</svg>';
+}
+attachTips($('#rain'),el=>{
+  const d=curData().days[+el.dataset.i];if(!d)return null;
+  return {head:dlabel(d),rows:[{key:'var(--s1)',val:nf(d.mm,1)+' мм',label:d.mm<1?'сухо':kind(d)}],note:'Вероятность '+d.prob+'%, '+sg(d.tmin)+'…'+sg(d.tmax)+' °C, порывы до '+nf(d.gust,0)+' м/с'};
+});
+observe($('#rain'),renderRain);
+
+/* ---------- карта районов ---------- */
+function renderMap(focusId){
+  const host=$('#map'),plot=host.querySelector('.plot');
+  const rows=REGIONS.map(r=>{const d=fs.cache[r.id].days.slice(0,fs.n);return {r:r,mm:d.reduce((s,x)=>s+x.mm,0),w:warnings(d)};});
+  const mx=Math.max(1,Math.max.apply(null,rows.map(x=>x.mm)));
+  let g='<rect class="map-bg" x="0.5" y="0.5" width="479" height="319" rx="12"/>';
+  for(let i=0;i<7;i++){const x0=-40+i*80;g+='<path class="map-furrow" d="M'+x0+' 330Q'+(x0+140)+' 160 '+(x0+300)+' -10"/>';}
+  g+='<path d="M452 44V22M446 28l6-7 6 7" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text class="compass" x="452" y="58" text-anchor="middle">С</text>';
+  rows.forEach(o=>{
+    const r=o.r,rad=12+12*Math.sqrt(o.mm/mx),sel=r.id===fs.region.id;
+    const wl=o.w.length?Math.max.apply(null,o.w.map(x=>x.lvl)):0;
+    g+='<g class="mark'+(sel?' sel':'')+'" tabindex="0" role="button" aria-pressed="'+sel+'" data-id="'+r.id+'" aria-label="'+r.n+': '+nf(o.mm,1)+' мм осадков, предупреждений '+o.w.length+'">'+
+      '<circle class="hit" cx="'+r.x+'" cy="'+r.y+'" r="'+(rad+10)+'"/>'+
+      '<circle class="bub" cx="'+r.x+'" cy="'+r.y+'" r="'+rad.toFixed(1)+'"/>'+
+      '<circle cx="'+r.x+'" cy="'+r.y+'" r="2.5" fill="'+(sel?'var(--accent)':'var(--s1)')+'"/>'+
+      '<text class="mname'+(sel?' sel':'')+'" x="'+r.x+'" y="'+(r.y+rad+15)+'" text-anchor="middle">'+r.s+'</text>'+
+      '<text class="mval" x="'+r.x+'" y="'+(r.y+rad+29)+'" text-anchor="middle">'+nf(o.mm,0)+' мм</text>';
+    if(wl){
+      const bx=r.x+rad*.75,by=r.y-rad*.75;
+      g+='<circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="9" fill="'+(wl===2?'var(--crit)':'var(--warn)')+'" stroke="var(--surface)" stroke-width="2"/>'+
+        '<text x="'+bx.toFixed(1)+'" y="'+(by+4).toFixed(1)+'" text-anchor="middle" style="font-size:12px;font-weight:700;fill:'+(wl===2?'#fff':'#0b0b0b')+'">'+o.w.length+'</text>';
     }
-    $('#h-title').textContent='Осадки на '+fs.n+' '+plural(fs.n,['день','дня','дней']);
-    $('#h-mm').textContent=nf(total,1);
-    $('#h-region').textContent=fs.region.n;
-    $('#h-wet').textContent=wet+' из '+days.length;
-    $('#h-dry').textContent=dw.len>0?dwTxt:'нет';
-    $('#s-mm').textContent=nf(total,1);
-    $('#s-mm-d').textContent='В среднем '+nf(total/days.length,1)+' мм в сутки';
-    $('#s-wet').textContent=wet+' из '+days.length;
-    $('#s-wet-d').textContent=days.length-wet>0?'Сухих дней: '+(days.length-wet):'Сухих дней нет';
-    $('#s-dry').textContent=dwTxt;
-    $('#s-dry-d').textContent=dwD;
-    $('#days').innerHTML=cd.days.slice(0,8).map(d=>{
-      const dry=isDry(d);
-      return '<div class="day"><div class="dt">'+dlabel(d)+'</div><div class="tt">'+sg(d.tmin)+'…'+sg(d.tmax)+' °C</div><div class="mm">'+nf(d.mm,1)+' мм</div>'+
-        (dry?'<div class="state dry">'+icon('ok')+'сухо</div>':'<div class="state wet">'+icon(d.tmax<=0?'snow':'drop')+kind(d)+'</div>')+'</div>';
-    }).join('');
-    $('#rainT').innerHTML='<thead><tr><th>Дата</th><th>Осадки, мм</th><th>Вероятность, %</th><th>Температура, °C</th><th>Порывы, м/с</th></tr></thead><tbody>'+
-      days.map(d=>'<tr><td>'+dlabel(d)+'</td><td>'+nf(d.mm,1)+'</td><td>'+d.prob+'</td><td>'+sg(d.tmin)+'…'+sg(d.tmax)+'</td><td>'+nf(d.gust,0)+'</td></tr>').join('')+'</tbody>';
-    const badge=$('#src');
-    if(cd.live){badge.textContent='Open-Meteo, обновлено '+fs.stamp;badge.className='badge live';$('#srcnote').textContent='Прогноз загружен из Open-Meteo по координатам районов.';}
-    else{badge.textContent='Демо-данные';badge.className='badge';$('#srcnote').textContent='Сейчас показаны демонстрационные данные: в этом окне нет доступа к сервису погоды. На вашем хостинге страница сама запросит реальный прогноз Open-Meteo по всем районам.';}
-    renderRain();
+    g+='</g>';
+  });
+  plot.innerHTML='<svg viewBox="0 0 480 320" role="group" aria-label="Схема районов: размер круга показывает осадки за период, число на значке показывает предупреждения">'+g+'</svg>';
+  if(focusId){const el=plot.querySelector('[data-id="'+focusId+'"]');if(el)el.focus({preventScroll:true});}
+}
+attachTips($('#map'),el=>{
+  const id=+el.dataset.id,r=REGIONS.find(x=>x.id===id);if(!r)return null;
+  const d=fs.cache[id].days.slice(0,fs.n),mm=d.reduce((s,x)=>s+x.mm,0),w=warnings(d);
+  return {head:r.n,rows:[{key:'var(--s1)',val:nf(mm,1)+' мм',label:'за '+fs.n+' '+plural(fs.n,['день','дня','дней'])}],note:w.length?'Предупреждения: '+w.map(x=>WARN[x.type].n.toLowerCase()).join(', '):'Предупреждений нет'};
+});
+
+/* ---------- сборка прогноза ---------- */
+function renderForecastUI(){
+  const cd=curData(),days=cd.days.slice(0,fs.n);
+  const total=days.reduce((s,d)=>s+d.mm,0);
+  const wet=days.filter(d=>!isDry(d)).length;
+  const dw=dryWindow(days);
+  let dwTxt='нет',dwD='Каждый день ожидаются осадки';
+  if(dw.len>0){
+    const a=days[dw.from].date,b=days[dw.from+dw.len-1].date;
+    dwTxt=dw.len+NB+plural(dw.len,['день','дня','дней']);
+    dwD=dw.len===1?a.getDate()+' '+MS[a.getMonth()]:a.getDate()+' '+MS[a.getMonth()]+' – '+b.getDate()+' '+MS[b.getMonth()];
   }
-  function renderAll(focusId){renderForecastUI();renderMap(focusId);renderWarn();}
-  function selectRegion(id,focus){
-    const r=REGIONS.find(x=>x.id===id);if(!r)return;
-    fs.region=r;$('#region').value=String(id);renderAll(focus?id:null);
-  }
-  async function loadAll(){
-    try{
-      const all=await liveAll();
-      const t=new Date();fs.stamp=('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
-      REGIONS.forEach((r,i)=>{fs.cache[r.id]={days:all[i],live:true};});
-      renderAll();
-    }catch(e){}
-  }
-  (function(){
-    const sel=$('#region');
-    sel.innerHTML=REGIONS.map(r=>'<option value="'+r.id+'">'+r.n+'</option>').join('');
-    sel.addEventListener('change',()=>selectRegion(+sel.value,false));
-    $$('.seg button').forEach(b=>b.addEventListener('click',()=>{
-      fs.n=+b.dataset.n;
-      $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-      renderAll();
-    }));
-    const host=$('#map');
-    host.addEventListener('click',e=>{const m=e.target.closest('.mark');if(m&&host.contains(m))selectRegion(+m.dataset.id,false);});
-    host.addEventListener('keydown',e=>{
-      if(e.key!=='Enter'&&e.key!==' ')return;
-      const m=e.target.closest('.mark');
-      if(m&&host.contains(m)){e.preventDefault();selectRegion(+m.dataset.id,true);}
-    });
+  $('#h-title').textContent='Осадки на '+fs.n+' '+plural(fs.n,['день','дня','дней']);
+  $('#h-mm').textContent=nf(total,1);
+  $('#h-region').textContent=fs.region.n;
+  $('#h-wet').textContent=wet+' из '+days.length;
+  $('#h-dry').textContent=dw.len>0?dwTxt:'нет';
+  $('#s-mm').textContent=nf(total,1);
+  $('#s-mm-d').textContent='В среднем '+nf(total/days.length,1)+' мм в сутки';
+  $('#s-wet').textContent=wet+' из '+days.length;
+  $('#s-wet-d').textContent=days.length-wet>0?'Сухих дней: '+(days.length-wet):'Сухих дней нет';
+  $('#s-dry').textContent=dwTxt;
+  $('#s-dry-d').textContent=dwD;
+  $('#days').innerHTML=cd.days.slice(0,8).map(d=>{
+    const dry=isDry(d);
+    return '<div class="day"><div class="dt">'+dlabel(d)+'</div><div class="tt">'+sg(d.tmin)+'…'+sg(d.tmax)+' °C</div><div class="mm">'+nf(d.mm,1)+' мм</div>'+
+      (dry?'<div class="state dry">'+icon('ok')+'сухо</div>':'<div class="state wet">'+icon(d.tmax<=0?'snow':'drop')+kind(d)+'</div>')+'</div>';
+  }).join('');
+  $('#rainT').innerHTML='<thead><tr><th>Дата</th><th>Осадки, мм</th><th>Вероятность, %</th><th>Температура, °C</th><th>Порывы, м/с</th></tr></thead><tbody>'+
+    days.map(d=>'<tr><td>'+dlabel(d)+'</td><td>'+nf(d.mm,1)+'</td><td>'+d.prob+'</td><td>'+sg(d.tmin)+'…'+sg(d.tmax)+'</td><td>'+nf(d.gust,0)+'</td></tr>').join('')+'</tbody>';
+  const badge=$('#src');
+  if(cd.live){badge.textContent='Open-Meteo, обновлено '+fs.stamp;badge.className='badge live';$('#srcnote').textContent='Прогноз загружен из Open-Meteo по координатам районов.';}
+  else{badge.textContent='Демо-данные';badge.className='badge';$('#srcnote').textContent='Сейчас показаны демонстрационные данные: в этом окне нет доступа к сервису погоды. На вашем хостинге страница сама запросит реальный прогноз Open-Meteo по всем районам.';}
+  renderRain();
+}
+function renderAll(focusId){renderForecastUI();renderMap(focusId);renderWarn();}
+function selectRegion(id,focus){
+  const r=REGIONS.find(x=>x.id===id);if(!r)return;
+  fs.region=r;$('#region').value=String(id);renderAll(focus?id:null);
+}
+async function loadAll(){
+  try{
+    const all=await liveAll();
+    const t=new Date();fs.stamp=('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
+    REGIONS.forEach((r,i)=>{fs.cache[r.id]={days:all[i],live:true};});
     renderAll();
-    loadAll();
-  })();
+  }catch(e){/* остаёмся на демо-данных */}
+}
+(function(){
+  const sel=$('#region');
+  sel.innerHTML=REGIONS.map(r=>'<option value="'+r.id+'">'+r.n+'</option>').join('');
+  sel.addEventListener('change',()=>selectRegion(+sel.value,false));
+  $$('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    fs.n=+b.dataset.n;
+    $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    renderAll();
+  }));
+  const host=$('#map');
+  host.addEventListener('click',e=>{const m=e.target.closest('.mark');if(m&&host.contains(m))selectRegion(+m.dataset.id,false);});
+  host.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    const m=e.target.closest('.mark');
+    if(m&&host.contains(m)){e.preventDefault();selectRegion(+m.dataset.id,true);}
+  });
+  renderAll();
+  loadAll();
+})();
 
-  /* ---------- инструменты ---------- */
-  const cropOpts=Object.keys(CROPS).map(k=>'<option value="'+k+'">'+CROPS[k].n+'</option>').join('');
-  ['#sd-crop','#fe-crop','#st-crop','#ca-crop'].forEach(s=>{$(s).innerHTML=cropOpts;});
-  const val=id=>parseNum($(id).value);
-  const kv=(k,v)=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>';
-  const bad=()=>'<div class="note">Проверьте поля: нужны положительные числа.</div>';
+/* ---------- инструменты ---------- */
+const cropOpts=Object.keys(CROPS).map(k=>'<option value="'+k+'">'+CROPS[k].n+'</option>').join('');
+['#sd-crop','#fe-crop','#st-crop','#ca-crop'].forEach(s=>{$(s).innerHTML=cropOpts;});
+const val=id=>parseNum($(id).value);
+const kv=(k,v)=>'<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>';
+const bad=()=>'<div class="note">Проверьте поля: нужны положительные числа.</div>';
 
-  function seed(){
-    const norm=val('#sd-norm'),mts=val('#sd-mts'),pur=val('#sd-pur'),ger=val('#sd-ger'),area=val('#sd-area');
-    const o=$('#sd-out');
-    if(![norm,mts,pur,ger,area].every(v=>v>0)||pur>100||ger>100){o.innerHTML=bad();return;}
-    const sgd=pur*ger/10000,kg=norm*mts/sgd;
-    o.innerHTML=kv('Посевная годность',nf(sgd*100,1)+' %')+
-      kv('Норма высева','<span class="big">'+nf(kg,1)+'</span> кг/га')+
-      kv('На всю площадь',nf(kg*area/1000,2)+' т')+
-      kv('Высевается физических семян',nf(norm/sgd,2)+' млн шт/га');
+function seed(){
+  const norm=val('#sd-norm'),mts=val('#sd-mts'),pur=val('#sd-pur'),ger=val('#sd-ger'),area=val('#sd-area');
+  const o=$('#sd-out');
+  if(![norm,mts,pur,ger,area].every(v=>v>0)||pur>100||ger>100){o.innerHTML=bad();return;}
+  const sgd=pur*ger/10000,kg=norm*mts/sgd;
+  o.innerHTML=kv('Посевная годность',nf(sgd*100,1)+' %')+
+    kv('Норма высева','<span class="big">'+nf(kg,1)+'</span> кг/га')+
+    kv('На всю площадь',nf(kg*area/1000,2)+' т')+
+    kv('Высевается физических семян',nf(norm/sgd,2)+' млн шт/га');
+}
+function seedPreset(){const c=CROPS[$('#sd-crop').value];$('#sd-norm').value=String(c.norm).replace('.',',');$('#sd-mts').value=String(c.mts).replace('.',',');seed();}
+$('#sd-crop').addEventListener('change',seedPreset);
+['#sd-area','#sd-norm','#sd-mts','#sd-pur','#sd-ger'].forEach(s=>$(s).addEventListener('input',seed));
+
+function fert(){
+  const c=CROPS[$('#fe-crop').value],y=val('#fe-yield'),area=val('#fe-area'),soil=val('#fe-soil');
+  const o=$('#fe-out');
+  if(!(y>0)||!(area>0)||!(soil>=0&&soil<=90)){o.innerHTML=bad();return;}
+  const eff=[.6,.4,.6],names=['N','P₂O₅','K₂O'];
+  const rem=c.rem.map(r=>r*y);
+  const dose=rem.map((r,i)=>r*(1-soil/100)/eff[i]*(i===0?1-c.fix:1));
+  const am=dose[1]/.52,nFromAm=am*.12;
+  const sel=Math.max(0,dose[0]-nFromAm)/.344,kcl=dose[2]/.6;
+  let h='<div class="tscroll"><table><thead><tr><th>Элемент</th><th>Вынос, кг/га</th><th>Доза, кг д.в./га</th></tr></thead><tbody>';
+  names.forEach((n,i)=>{h+='<tr><td>'+n+'</td><td>'+nf(rem[i],0)+'</td><td>'+nf(dose[i],0)+'</td></tr>';});
+  h+='</tbody></table></div>';
+  h+=kv('Аммофос 12:52',nf(am,0)+' кг/га · '+nf(am*area/1000,2)+' т')+kv('Аммиачная селитра',nf(sel,0)+' кг/га · '+nf(sel*area/1000,2)+' т')+kv('Хлористый калий',nf(kcl,0)+' кг/га · '+nf(kcl*area/1000,2)+' т');
+  if(c.fix>0)h+='<div class="note">Соя фиксирует азот из воздуха, поэтому доза N уменьшена на '+Math.round(c.fix*100)+'%.</div>';
+  o.innerHTML=h;
+}
+function fertPreset(){const c=CROPS[$('#fe-crop').value];$('#fe-yield').value=String(c.y);fert();}
+$('#fe-crop').addEventListener('change',fertPreset);
+['#fe-yield','#fe-area','#fe-soil'].forEach(s=>$(s).addEventListener('input',fert));
+
+function sat(){
+  const c=CROPS[$('#st-crop').value],have=val('#st-have'),avg=val('#st-avg');
+  const o=$('#st-out');
+  if(!(have>=0)||!isFinite(avg)){o.innerHTML=bad();return;}
+  const pct=Math.min(100,have/c.sat*100),left=Math.max(0,c.sat-have);
+  let h=kv('Потребность (ориентир)',nf(c.sat,0)+' °C ('+c.satR+')')+
+    '<div class="meter" role="img" aria-label="Набрано '+nf(pct,0)+' процентов"><i style="width:'+pct+'%"></i></div>'+
+    kv('Набрано',nf(pct,0)+' %')+kv('Осталось набрать',nf(left,0)+' °C');
+  if(left===0)h+='<div class="note">Потребность в тепле уже закрыта.</div>';
+  else if(avg>10){const days=Math.ceil(left/(avg-10));h+=kv('При +'+nf(avg,0)+' °C в среднем',days+' '+plural(days,['сутки','суток','суток']));}
+  else h+='<div class="note">При средней температуре ниже +10 °C сумма активных температур не растёт.</div>';
+  o.innerHTML=h;
+}
+$('#st-crop').addEventListener('change',sat);
+['#st-have','#st-avg'].forEach(s=>$(s).addEventListener('input',sat));
+
+function cal(){
+  const key=$('#ca-crop').value,mon=new Date().getMonth()+1;
+  $('#ca-list').innerHTML=CAL[key].map(r=>{
+    const a=r[0],b=r[1];
+    const now=a<=b?(mon>=a&&mon<=b):(mon>=a||mon<=b);
+    return '<li class="'+(now?'now':'')+'"><span class="when">'+(a===b?MN[a-1]:MN[a-1]+'–'+MN[b-1])+(now?'<br>сейчас':'')+'</span><span>'+r[2]+'</span></li>';
+  }).join('');
+}
+$('#ca-crop').addEventListener('change',cal);
+seedPreset();fertPreset();sat();cal();
+
+/* ---------- бот ---------- */
+const Q=[
+  {k:'crop',t:'chips',q:'Привет! Я посчитаю, как этот сезон изменил прибыль хозяйства и что ждёт вас в следующем. Какую культуру считаем?',opts:()=>Object.keys(CROPS).map(k=>({v:k,l:CROPS[k].n}))},
+  {k:'area',t:'num',q:'Какая площадь под этой культурой?',unit:'га',def:()=>500,min:1,max:1e6},
+  {k:'yn',t:'num',q:'Какую урожайность вы получаете в обычный по погоде год?',unit:'ц/га',def:(c)=>c.y,min:1,max:2000,hint:(c)=>'Ориентир по культуре: около '+c.y+' ц/га.'},
+  {k:'y0',t:'num',q:'А какая урожайность была в прошлом сезоне?',unit:'ц/га',def:(c,a)=>a.yn,min:1,max:2000},
+  {k:'dev',t:'chips',q:'Сколько осадков выпало в этом сезоне относительно нормы?',opts:()=>[{v:-35,l:'Намного меньше (−35%)'},{v:-15,l:'Меньше (−15%)'},{v:0,l:'Около нормы'},{v:15,l:'Больше (+15%)'},{v:35,l:'Намного больше (+35%)'}]},
+  {k:'heat',t:'chips',q:'Была ли жара или суховей в критические фазы, на цветении и наливе?',opts:()=>[{v:0,l:'Нет'},{v:1,l:'Умеренная'},{v:2,l:'Сильная'}]},
+  {k:'loss',t:'num',q:'Какую долю урожая вы теряете из-за болезней и вредителей?',unit:'%',def:()=>3,min:0,max:90},
+  {k:'c0',t:'num',q:'Сколько стоил один гектар в прошлом сезоне?',unit:'₽/га',def:(c)=>c.c,min:1,max:1e7,hint:()=>'Считайте всё: семена, удобрения, защита, топливо, труд, аренда.'},
+  {k:'g',t:'num',q:'На сколько процентов изменились затраты на гектар в этом сезоне?',unit:'%',def:()=>8,min:-60,max:300,hint:()=>'Рост укажите плюсом, снижение минусом.'},
+  {k:'p0',t:'num',q:'По какой цене вы продали урожай в прошлом сезоне?',unit:'₽/ц',def:(c)=>c.p,min:1,max:1e6},
+  {k:'p1',t:'num',q:'По какой цене рассчитываете продать в этом сезоне?',unit:'₽/ц',def:(c,a)=>a.p0,min:1,max:1e6},
+  {k:'inf',t:'num',q:'Теперь о будущем. На сколько процентов вырастут ваши затраты на гектар в следующем сезоне из-за инфляции?',unit:'%',def:()=>9,min:-30,max:200,hint:()=>'Возьмите оценку по договорам с поставщиками удобрений, топлива и средств защиты. Число можно менять и смотреть, как меняется прогноз.'},
+  {k:'pg',t:'num',q:'А на сколько, по вашей оценке, изменится цена продажи урожая в следующем сезоне?',unit:'%',def:()=>5,min:-50,max:200,hint:()=>'Рост укажите плюсом, снижение минусом.'}
+];
+$('#qt').textContent=Q.length;
+const chat=$('#chat'),chips=$('#chips'),numrow=$('#numrow'),numIn=$('#num'),errEl=$('#err'),answer=$('#answer');
+let step=0,ans={},busy=false,last=null,obsDone=false;
+
+function say(who,text,sub){
+  const m=document.createElement('div');m.className='msg '+who;
+  const p=document.createElement('p');p.textContent=text;m.appendChild(p);
+  if(sub){const s=document.createElement('small');s.textContent=sub;m.appendChild(s);}
+  chat.appendChild(m);chat.scrollTop=chat.scrollHeight;
+}
+function progress(){
+  $('#pbar').style.width=(step/Q.length*100)+'%';
+  $('#qn').textContent=Math.min(step+1,Q.length);
+}
+function ask(){
+  const q=Q[step],c=ans.crop?CROPS[ans.crop]:null;
+  say('bot',q.q,q.hint&&c?q.hint(c):null);
+  chips.innerHTML='';errEl.textContent='';
+  answer.hidden=false;
+  chips.hidden=q.t!=='chips';numrow.hidden=q.t!=='num';
+  if(q.t==='chips'){
+    q.opts().forEach(o=>{
+      const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.l;
+      b.addEventListener('click',()=>submit(o.v,o.l));chips.appendChild(b);
+    });
+  }else{
+    numIn.value=String(q.def(c,ans)).replace('.',',');
+    $('#unit').textContent=q.unit;
+    if(step>0)numIn.focus({preventScroll:true});
   }
-  function seedPreset(){const c=CROPS[$('#sd-crop').value];$('#sd-norm').value=String(c.norm).replace('.',',');$('#sd-mts').value=String(c.mts).replace('.',',');seed();}
-  $('#sd-crop').addEventListener('change',seedPreset);
-  ['#sd-area','#sd-norm','#sd-mts','#sd-pur','#sd-ger'].forEach(s=>$(s).addEventListener('input',seed));
-
-  function fert(){
-    const c=CROPS[$('#fe-crop').value],y=val('#fe-yield'),area=val('#fe-area'),soil=val('#fe-soil');
-    const o=$('#fe-out');
-    if(!(y>0)||!(area>0)||!(soil>=0&&soil<=90)){o.innerHTML=bad();return;}
-    const eff=[.6,.4,.6],names=['N','P₂O₅','K₂O'];
-    const rem=c.rem.map(r=>r*y);
-    const dose=rem.map((r,i)=>r*(1-soil/100)/eff[i]*(i===0?1-c.fix:1));
-    const am=dose[1]/.52,nFromAm=am*.12;
-    const sel=Math.max(0,dose[0]-nFromAm)/.344,kcl=dose[2]/.6;
-    let h='<div class="tscroll"><table><thead><tr><th>Элемент</th><th>Вынос, кг/га</th><th>Доза, кг д.в./га</th></tr></thead><tbody>';
-    names.forEach((n,i)=>{h+='<tr><td>'+n+'</td><td>'+nf(rem[i],0)+'</td><td>'+nf(dose[i],0)+'</td></tr>';});
-    h+='</tbody></table></div>';
-    h+=kv('Аммофос 12:52',nf(am,0)+' кг/га · '+nf(am*area/1000,2)+' т')+kv('Аммиачная селитра',nf(sel,0)+' кг/га · '+nf(sel*area/1000,2)+' т')+kv('Хлористый калий',nf(kcl,0)+' кг/га · '+nf(kcl*area/1000,2)+' т');
-    if(c.fix>0)h+='<div class="note">Соя фиксирует азот из воздуха, поэтому доза N уменьшена на '+Math.round(c.fix*100)+'%.</div>';
-    o.innerHTML=h;
+  progress();
+}
+function submit(v,label){
+  if(busy)return;
+  const q=Q[step];
+  if(q.t==='num'){
+    if(!(v>=q.min&&v<=q.max)){errEl.textContent='Введите число от '+nf(q.min,0)+' до '+nf(q.max,0)+'.';return;}
+    label=nf(v,Number.isInteger(v)?0:2)+' '+q.unit;
   }
-  function fertPreset(){const c=CROPS[$('#fe-crop').value];$('#fe-yield').value=String(c.y);fert();}
-  $('#fe-crop').addEventListener('change',fertPreset);
-  ['#fe-yield','#fe-area','#fe-soil'].forEach(s=>$(s).addEventListener('input',fert));
+  ans[q.k]=v;say('user',label);step++;
+  answer.hidden=true;
+  if(step<Q.length){busy=true;setTimeout(()=>{busy=false;ask();},reduce?0:350);}
+  else finish();
+}
+answer.addEventListener('submit',e=>{e.preventDefault();if(step<Q.length&&Q[step].t==='num')submit(parseNum(numIn.value));});
+function start(){
+  chat.innerHTML='';step=0;ans={};busy=false;last=null;
+  $('#result').hidden=true;$('#result').innerHTML='';
+  answer.hidden=false;ask();
+  chat.scrollTop=0;
+}
+$('#restart').addEventListener('click',start);
 
-  function sat(){
-    const c=CROPS[$('#st-crop').value],have=val('#st-have'),avg=val('#st-avg');
-    const o=$('#st-out');
-    if(!(have>=0)||!isFinite(avg)){o.innerHTML=bad();return;}
-    const pct=Math.min(100,have/c.sat*100),left=Math.max(0,c.sat-have);
-    let h=kv('Потребность (ориентир)',nf(c.sat,0)+' °C ('+c.satR+')')+
-      '<div class="meter" role="img" aria-label="Набрано '+nf(pct,0)+' процентов"><i style="width:'+pct+'%"></i></div>'+
-      kv('Набрано',nf(pct,0)+' %')+kv('Осталось набрать',nf(left,0)+' °C');
-    if(left===0)h+='<div class="note">Потребность в тепле уже закрыта.</div>';
-    else if(avg>10){const days=Math.ceil(left/(avg-10));h+=kv('При +'+nf(avg,0)+' °C в среднем',days+' '+plural(days,['сутки','суток','суток']));}
-    else h+='<div class="note">При средней температуре ниже +10 °C сумма активных температур не растёт.</div>';
-    o.innerHTML=h;
-  }
-  $('#st-crop').addEventListener('change',sat);
-  ['#st-have','#st-avg'].forEach(s=>$(s).addEventListener('input',sat));
+function finish(){
+  progress();
+  chips.hidden=true;numrow.hidden=true;answer.hidden=true;
+  say('bot','Спасибо, этого достаточно. Считаю результат сезона и прогноз на следующий…');
+  last=calc(ans);
+  renderResult(last);
+  const r=$('#result');r.hidden=false;
+  renderCharts();
+  r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}
 
-  function cal(){
-    const key=$('#ca-crop').value,mon=new Date().getMonth()+1;
-    $('#ca-list').innerHTML=CAL[key].map(r=>{
-      const a=r[0],b=r[1];
-      const now=a<=b?(mon>=a&&mon<=b):(mon>=a||mon<=b);
-      return '<li class="'+(now?'now':'')+'"><span class="when">'+(a===b?MN[a-1]:MN[a-1]+'–'+MN[b-1])+(now?'<br>сейчас':'')+'</span><span>'+r[2]+'</span></li>';
-    }).join('');
-  }
-  $('#ca-crop').addEventListener('change',cal);
-  seedPreset();fertPreset();sat();cal();
+function conclude(a,r){
+  const c=CROPS[a.crop],up=r.delta>=0;
+  const lines=[];
+  let s1=up?'Прибыль хозяйства по культуре «'+c.n+'» вырастет на '+money(Math.abs(r.delta)):'Прибыль хозяйства по культуре «'+c.n+'» снизится на '+money(Math.abs(r.delta));
+  if(r.pct!==null)s1+=' ('+nf(Math.abs(r.pct),0)+'%) относительно прошлого сезона';
+  s1+='. Итог сезона: '+money(r.prof1)+(r.prof1<0?', то есть убыток.':'.');
+  lines.push(s1);
+  const fac=[['урожайности',r.eY],['цены продажи',r.eP],['затрат',r.eC]].sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
+  lines.push('Сильнее всего на результат повлияла динамика '+fac[0][0]+': '+smoney(fac[0][1])+'. Урожайность ожидается '+nf(r.y1,1)+' ц/га против '+nf(r.y0,1)+' ц/га в прошлом сезоне.');
+  if(r.pBE!==null)lines.push('Безубыточная цена при таких затратах и урожае равна '+nf(r.pBE,0)+' ₽/ц, при ожидаемой цене '+nf(r.p1,0)+' ₽/ц запас составляет '+nf(r.margin,0)+'%.');
+  let s4='Прогноз на следующий сезон при обычной погоде: прибыль '+money(r.prof2)+', это '+smoney(r.d2)+' к этому сезону. Затраты вырастут на '+nf(a.inf,0)+'% до '+nf(r.c2,0)+' ₽/га, цена изменится на '+sg(a.pg)+'% до '+nf(r.p2,0)+' ₽/ц.';
+  if(r.pBE2!==null)s4+=' Безубыточная цена составит '+nf(r.pBE2,0)+' ₽/ц.';
+  lines.push(s4);
+  if(r.pHold!==null)lines.push('Чтобы сохранить прибыль этого сезона, цена в следующем должна быть около '+nf(r.pHold,0)+' ₽/ц, то есть '+sg((r.pHold/r.p1-1)*100)+'% к нынешней ожидаемой.');
+  const recs=[];
+  if(a.inf>a.pg+2)recs.push('Затраты вырастут быстрее цены продажи ('+nf(a.inf,0)+'% против '+sg(a.pg)+'%). Заранее зафиксируйте цены на удобрения, топливо и защиту растений и рассмотрите форвардную продажу части урожая.');
+  if(r.prof2<0)recs.push('В следующем сезоне при таких допущениях выйдет убыток. Пересмотрите структуру посевов, сократите самые дорогие статьи затрат или ищите более высокую цену продажи.');
+  if(r.eY<0&&a.dev<0)recs.push('Осадков не хватило: проверьте условия агрострахования, а в следующем сезоне подумайте о влагосберегающей обработке почвы и более засухоустойчивых сортах или гибридах.');
+  if(a.loss>=8)recs.push('Потери от болезней и вредителей выше 8%: пересмотрите схему защиты, сроки обработок и мониторинг порогов вредоносности.');
+  if(r.eC<0&&Math.abs(r.eC)>=Math.abs(r.eY)*.5&&a.g>=10)recs.push('Затраты растут быстро: пересчитайте дозы удобрений по выносу в калькуляторе выше и сравните предложения поставщиков.');
+  if(r.eP<0)recs.push('Цена ниже прошлогодней: рассмотрите хранение и продажу в более выгодное окно или форвардный контракт.');
+  if(r.margin!==null&&r.margin<10&&r.prof1>=0)recs.push('Запас по цене меньше 10%: небольшое падение цены или урожая сведёт прибыль к нулю, держите резерв ликвидности.');
+  if(up&&r.prof1>0&&recs.length<3)recs.push('Результат хороший. Направьте часть прибыли в резерв под семена и удобрения следующего сезона.');
+  if(recs.length===0)recs.push('Существенных рисков в ответах не видно. Пересчитайте сценарий с другой ценой продажи, чтобы проверить устойчивость результата.');
+  return {text:lines,recs:recs.slice(0,4)};
+}
 
-  /* ---------- бот ---------- */
-  const Q=[
-    {k:'crop',t:'chips',q:'Привет! Я посчитаю, как этот сезон изменил прибыль хозяйства и что ждёт вас в следующем. Какую культуру считаем?',opts:()=>Object.keys(CROPS).map(k=>({v:k,l:CROPS[k].n}))},
-    {k:'area',t:'num',q:'Какая площадь под этой культурой?',unit:'га',def:()=>500,min:1,max:1e6},
-    {k:'yn',t:'num',q:'Какую урожайность вы получаете в обычный по погоде год?',unit:'ц/га',def:(c)=>c.y,min:1,max:2000,hint:(c)=>'Ориентир по культуре: около '+c.y+' ц/га.'},
-    {k:'y0',t:'num',q:'А какая урожайность была в прошлом сезоне?',unit:'ц/га',def:(c,a)=>a.yn,min:1,max:2000},
-    {k:'dev',t:'chips',q:'Сколько осадков выпало в этом сезоне относительно нормы?',opts:()=>[{v:-35,l:'Намного меньше (−35%)'},{v:-15,l:'Меньше (−15%)'},{v:0,l:'Около нормы'},{v:15,l:'Больше (+15%)'},{v:35,l:'Намного больше (+35%)'}]},
-    {k:'heat',t:'chips',q:'Была ли жара или суховей в критические фазы, на цветении и наливе?',opts:()=>[{v:0,l:'Нет'},{v:1,l:'Умеренная'},{v:2,l:'Сильная'}]},
-    {k:'loss',t:'num',q:'Какую долю урожая вы теряете из-за болезней и вредителей?',unit:'%',def:()=>3,min:0,max:90},
-    {k:'c0',t:'num',q:'Сколько стоил один гектар в прошлом сезоне?',unit:'₽/га',def:(c)=>c.c,min:1,max:1e7,hint:()=>'Считайте всё: семена, удобрения, защита, топливо, труд, аренда.'},
-    {k:'g',t:'num',q:'На сколько процентов изменились затраты на гектар в этом сезоне?',unit:'%',def:()=>8,min:-60,max:300,hint:()=>'Рост укажите плюсом, снижение минусом.'},
-    {k:'p0',t:'num',q:'По какой цене вы продали урожай в прошлом сезоне?',unit:'₽/ц',def:(c)=>c.p,min:1,max:1e6},
-    {k:'p1',t:'num',q:'По какой цене рассчитываете продать в этом сезоне?',unit:'₽/ц',def:(c,a)=>a.p0,min:1,max:1e6},
-    {k:'inf',t:'num',q:'Теперь о будущем. На сколько процентов вырастут ваши затраты на гектар в следующем сезоне из-за инфляции?',unit:'%',def:()=>9,min:-30,max:200,hint:()=>'Возьмите оценку по договорам с поставщиками удобрений, топлива и средств защиты. Число можно менять и смотреть, как меняется прогноз.'},
-    {k:'pg',t:'num',q:'А на сколько, по вашей оценке, изменится цена продажи урожая в следующем сезоне?',unit:'%',def:()=>5,min:-50,max:200,hint:()=>'Рост укажите плюсом, снижение минусом.'}
+function renderResult(r){
+  const up=r.delta>=0,cc=conclude(ans,r);
+  const arrow=up?'<path d="M7 12V2M3 6l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'<path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  const c=CROPS[ans.crop];
+  $('#result').innerHTML=
+    '<div class="verdict"><div class="k muted">Изменение прибыли за сезон</div>'+
+    '<div class="big"><span>'+smoney(r.delta)+'</span><span class="chipst '+(up?'up':'down')+'"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">'+arrow+'</svg>'+(up?'Рост':'Падение')+(r.pct!==null?' '+nf(Math.abs(r.pct),0)+'%':'')+'</span></div></div>'+
+    '<div class="tiles">'+
+      '<div class="tile"><span class="k">Прибыль прошлого сезона</span><span class="v">'+money(r.prof0)+'</span><span class="d">Рентабельность '+nf(r.prof0/r.cost0*100,0)+'%</span></div>'+
+      '<div class="tile"><span class="k">Прибыль этого сезона</span><span class="v">'+money(r.prof1)+'</span><span class="d">Рентабельность '+(r.roi===null?'–':nf(r.roi,0)+'%')+'</span></div>'+
+      '<div class="tile"><span class="k">Урожайность</span><span class="v">'+nf(r.y1,1)+' ц/га</span><span class="d">Было '+nf(r.y0,1)+' ц/га</span></div>'+
+      '<div class="tile"><span class="k">Безубыточная цена</span><span class="v">'+(r.pBE===null?'–':nf(r.pBE,0)+' ₽/ц')+'</span><span class="d">Ожидаемая цена '+nf(r.p1,0)+' ₽/ц</span></div>'+
+      '<div class="tile"><span class="k">Прогноз на следующий сезон</span><span class="v">'+money(r.prof2)+'</span><span class="d">'+smoney(r.d2)+' к этому сезону</span></div>'+
+      '<div class="tile"><span class="k">Безубыточная цена следующего сезона</span><span class="v">'+(r.pBE2===null?'–':nf(r.pBE2,0)+' ₽/ц')+'</span><span class="d">Ожидаемая цена '+nf(r.p2,0)+' ₽/ц</span></div>'+
+    '</div>'+
+    '<div class="duo">'+
+      '<div class="panel"><h3>Выручка, затраты и прибыль</h3><p class="muted sub" id="cmpU"></p>'+
+        '<ul class="legend"><li><i class="sw s2"></i>Прошлый сезон</li><li><i class="sw s1"></i>Этот сезон</li></ul>'+
+        '<div class="chart" id="cmp"><div class="plot"></div><div class="tip" hidden></div></div>'+
+        '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="cmpT"></table></div></details></div>'+
+      '<div class="panel"><h3>Из чего сложилось изменение прибыли</h3><p class="muted sub">Вклад урожайности, цены и затрат по очереди, в сумме они дают разницу прибыли.</p>'+
+        '<ul class="legend"><li><i class="sw s2"></i>Прошлый сезон</li><li><i class="sw s1"></i>Этот сезон</li><li><i class="sw up"></i>Прибавляет</li><li><i class="sw down"></i>Отнимает</li></ul>'+
+        '<div class="chart" id="wf"><div class="plot"></div><div class="tip" hidden></div></div>'+
+        '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="wfT"></table></div></details></div>'+
+    '</div>'+
+    '<div class="duo">'+
+      '<div class="panel"><h3>Структура затрат этого сезона</h3><p class="muted sub">Всего '+money(r.cost1)+', это '+nf(r.c1,0)+' ₽/га. Доли типовые для культуры «'+c.n+'», это ориентир, а не ваша бухгалтерия.</p>'+
+        '<div class="donutwrap"><div class="chart" id="dn"><div class="plot"></div><div class="tip" hidden></div></div><ul class="dleg" id="dleg"></ul></div>'+
+        '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="dnT"></table></div></details></div>'+
+      '<div class="panel"><h3>Прибыль по сезонам и влияние инфляции</h3><p class="muted sub" id="snU"></p>'+
+        '<ul class="legend"><li><i class="sw s2"></i>Прошлый сезон</li><li><i class="sw s1"></i>Этот сезон</li><li><i class="sw s3"></i>Следующий, прогноз</li></ul>'+
+        '<div class="chart" id="sn"><div class="plot"></div><div class="tip" hidden></div></div>'+
+        '<div class="out"><div class="k muted">От этого сезона к следующему</div>'+
+          kv('Возврат к обычной урожайности',smoney(r.e2Y))+kv('Изменение цены продажи ('+sg(ans.pg)+'%)',smoney(r.e2P))+kv('Инфляция затрат (+'+nf(ans.inf,0)+'%)',smoney(r.e2C))+kv('Итого',smoney(r.d2))+'</div>'+
+        '<p class="note">Следующий сезон считается при обычной погоде, потери от болезней и вредителей остаются как в этом сезоне.</p></div>'+
+    '</div>'+
+    '<div class="panel"><h3>Точка безубыточности: при какой цене прибыль станет нулём</h3><p class="muted sub" id="beU"></p>'+
+      '<ul class="legend"><li><i class="sw s1"></i>Этот сезон</li><li><i class="sw s3"></i>Следующий, прогноз</li>'+
+        '<li><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/></svg>Безубыточная цена</li>'+
+        '<li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg>Ожидаемая цена продажи</li></ul>'+
+      '<div class="chart" id="be"><div class="plot"></div><div class="tip" hidden></div></div>'+
+      '<p class="note">Проведите по графику или нажмите на него и используйте стрелки, чтобы увидеть прибыль при любой цене.</p>'+
+      '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="beT"></table></div></details></div>'+
+    '<div class="panel concl"><h3>Заключение</h3>'+cc.text.map(t=>'<p>'+t+'</p>').join('')+'<p><b>Что можно сделать</b></p><ul>'+cc.recs.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
+      '<p class="note">Модель упрощённая: влияние осадков и жары заложено типовыми коэффициентами культуры, поэтому сравнивайте результат со своими данными.</p></div>'+
+    '<div class="actions"><button type="button" class="btn" id="copy">Скопировать итог</button><button type="button" class="btn ghost" id="again">Рассчитать заново</button></div>';
+  $('#again').addEventListener('click',()=>{start();$('#bot').scrollIntoView({behavior:reduce?'auto':'smooth'});});
+  $('#copy').addEventListener('click',()=>{
+    const txt='Борозда. '+c.n+', '+nf(ans.area,0)+' га. Изменение прибыли: '+smoney(r.delta)+(r.pct!==null?' ('+sg(r.pct)+'%)':'')+'. Прибыль сезона: '+money(r.prof1)+'. Прогноз на следующий сезон: '+money(r.prof2)+' ('+smoney(r.d2)+').'+(r.pBE!==null?' Безубыточная цена: '+nf(r.pBE,0)+' ₽/ц.':'');
+    const b=$('#copy'),old=b.textContent;
+    const done=ok=>{b.textContent=ok?'Скопировано':'Не удалось скопировать';setTimeout(()=>{b.textContent=old;},1800);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false));else done(false);
+  });
+  attachTips($('#cmp'),cmpTip);
+  attachTips($('#wf'),wfTip);
+  attachTips($('#dn'),dnTip);
+  attachTips($('#sn'),snTip);
+  if(!obsDone){obsDone=true;observe($('#result'),renderCharts);}
+}
+
+const SER=[{n:'Прошлый сезон',cls:'s2',col:'var(--s2)'},{n:'Этот сезон',cls:'s1',col:'var(--s1)'}];
+function metrics(r){return [{n:'Выручка',v:[r.rev0,r.rev1]},{n:'Затраты',v:[r.cost0,r.cost1]},{n:'Прибыль',v:[r.prof0,r.prof1]}];}
+function cmpTip(el){
+  if(!last)return null;const m=metrics(last)[+el.dataset.m],s=SER[+el.dataset.s];
+  return {head:m.n+', '+s.n.toLowerCase(),rows:[{key:s.col,val:money(m.v[+el.dataset.s])}]};
+}
+function wfRows(r){
+  return [
+    {n:'Прибыль прошлого сезона',a:0,b:r.prof0,t:'tot',cls:'s2',note:'Выручка '+money(r.rev0)+', затраты '+money(r.cost0)},
+    {n:'Урожайность',a:r.prof0,b:r.prof0+r.eY,note:nf(r.y0,1)+' → '+nf(r.y1,1)+' ц/га'},
+    {n:'Цена продажи',a:r.prof0+r.eY,b:r.prof0+r.eY+r.eP,note:nf(r.p0,0)+' → '+nf(r.p1,0)+' ₽/ц'},
+    {n:'Затраты',a:r.prof0+r.eY+r.eP,b:r.prof1,note:nf(r.c0,0)+' → '+nf(r.c1,0)+' ₽/га'},
+    {n:'Прибыль этого сезона',a:0,b:r.prof1,t:'tot',cls:'s1',note:'Выручка '+money(r.rev1)+', затраты '+money(r.cost1)}
   ];
-  $('#qt').textContent=Q.length;
-  const chat=$('#chat'),chips=$('#chips'),numrow=$('#numrow'),numIn=$('#num'),errEl=$('#err'),answer=$('#answer');
-  let step=0,ans={},busy=false,last=null,obsDone=false;
-
-  function say(who,text,sub){
-    const m=document.createElement('div');m.className='msg '+who;
-    const p=document.createElement('p');p.textContent=text;m.appendChild(p);
-    if(sub){const s=document.createElement('small');s.textContent=sub;m.appendChild(s);}
-    chat.appendChild(m);chat.scrollTop=chat.scrollHeight;
-  }
-  function progress(){
-    $('#pbar').style.width=(step/Q.length*100)+'%';
-    $('#qn').textContent=Math.min(step+1,Q.length);
-  }
-  function ask(){
-    const q=Q[step],c=ans.crop?CROPS[ans.crop]:null;
-    say('bot',q.q,q.hint&&c?q.hint(c):null);
-    chips.innerHTML='';errEl.textContent='';
-    answer.hidden=false;
-    chips.hidden=q.t!=='chips';numrow.hidden=q.t!=='num';
-    if(q.t==='chips'){
-      q.opts().forEach(o=>{
-        const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=o.l;
-        b.addEventListener('click',()=>submit(o.v,o.l));chips.appendChild(b);
-      });
-    }else{
-      numIn.value=String(q.def(c,ans)).replace('.',',');
-      $('#unit').textContent=q.unit;
-      if(step>0)numIn.focus({preventScroll:true});
-    }
-    progress();
-  }
-  function submit(v,label){
-    if(busy)return;
-    const q=Q[step];
-    if(q.t==='num'){
-      if(!(v>=q.min&&v<=q.max)){errEl.textContent='Введите число от '+nf(q.min,0)+' до '+nf(q.max,0)+'.';return;}
-      label=nf(v,Number.isInteger(v)?0:2)+' '+q.unit;
-    }
-    ans[q.k]=v;say('user',label);step++;
-    answer.hidden=true;
-    if(step<Q.length){busy=true;setTimeout(()=>{busy=false;ask();},reduce?0:350);}
-    else finish();
-  }
-  answer.addEventListener('submit',e=>{e.preventDefault();if(step<Q.length&&Q[step].t==='num')submit(parseNum(numIn.value));});
-  function start(){
-    chat.innerHTML='';step=0;ans={};busy=false;last=null;
-    $('#result').hidden=true;$('#result').innerHTML='';
-    answer.hidden=false;ask();
-    chat.scrollTop=0;
-  }
-  $('#restart').addEventListener('click',start);
-
-  function finish(){
-    progress();
-    chips.hidden=true;numrow.hidden=true;answer.hidden=true;
-    say('bot','Спасибо, этого достаточно. Считаю результат сезона и прогноз на следующий…');
-    last=calc(ans);
-    renderResult(last);
-    const r=$('#result');r.hidden=false;
-    renderCharts();
-    r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-  }
-
-  function conclude(a,r){
-    const c=CROPS[a.crop],up=r.delta>=0;
-    const lines=[];
-    let s1=up?'Прибыль хозяйства по культуре «'+c.n+'» вырастет на '+money(Math.abs(r.delta)):'Прибыль хозяйства по культуре «'+c.n+'» снизится на '+money(Math.abs(r.delta));
-    if(r.pct!==null)s1+=' ('+nf(Math.abs(r.pct),0)+'%) относительно прошлого сезона';
-    s1+='. Итог сезона: '+money(r.prof1)+(r.prof1<0?', то есть убыток.':'.');
-    lines.push(s1);
-    const fac=[['урожайности',r.eY],['цены продажи',r.eP],['затрат',r.eC]].sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
-    lines.push('Сильнее всего на результат повлияла динамика '+fac[0][0]+': '+smoney(fac[0][1])+'. Урожайность ожидается '+nf(r.y1,1)+' ц/га против '+nf(r.y0,1)+' ц/га в прошлом сезоне.');
-    if(r.pBE!==null)lines.push('Безубыточная цена при таких затратах и урожае равна '+nf(r.pBE,0)+' ₽/ц, при ожидаемой цене '+nf(r.p1,0)+' ₽/ц запас составляет '+nf(r.margin,0)+'%.');
-    let s4='Прогноз на следующий сезон при обычной погоде: прибыль '+money(r.prof2)+', это '+smoney(r.d2)+' к этому сезону. Затраты вырастут на '+nf(a.inf,0)+'% до '+nf(r.c2,0)+' ₽/га, цена изменится на '+sg(a.pg)+'% до '+nf(r.p2,0)+' ₽/ц.';
-    if(r.pBE2!==null)s4+=' Безубыточная цена составит '+nf(r.pBE2,0)+' ₽/ц.';
-    lines.push(s4);
-    if(r.pHold!==null)lines.push('Чтобы сохранить прибыль этого сезона, цена в следующем должна быть около '+nf(r.pHold,0)+' ₽/ц, то есть '+sg((r.pHold/r.p1-1)*100)+'% к нынешней ожидаемой.');
-    const recs=[];
-    if(a.inf>a.pg+2)recs.push('Затраты вырастут быстрее цены продажи ('+nf(a.inf,0)+'% против '+sg(a.pg)+'%). Заранее зафиксируйте цены на удобрения, топливо и защиту растений и рассмотрите форвардную продажу части урожая.');
-    if(r.prof2<0)recs.push('В следующем сезоне при таких допущениях выйдет убыток. Пересмотрите структуру посевов, сократите самые дорогие статьи затрат или ищите более высокую цену продажи.');
-    if(r.eY<0&&a.dev<0)recs.push('Осадков не хватило: проверьте условия агрострахования, а в следующем сезоне подумайте о влагосберегающей обработке почвы и более засухоустойчивых сортах или гибридах.');
-    if(a.loss>=8)recs.push('Потери от болезней и вредителей выше 8%: пересмотрите схему защиты, сроки обработок и мониторинг порогов вредоносности.');
-    if(r.eC<0&&Math.abs(r.eC)>=Math.abs(r.eY)*.5&&a.g>=10)recs.push('Затраты растут быстро: пересчитайте дозы удобрений по выносу в калькуляторе выше и сравните предложения поставщиков.');
-    if(r.eP<0)recs.push('Цена ниже прошлогодней: рассмотрите хранение и продажу в более выгодное окно или форвардный контракт.');
-    if(r.margin!==null&&r.margin<10&&r.prof1>=0)recs.push('Запас по цене меньше 10%: небольшое падение цены или урожая сведёт прибыль к нулю, держите резерв ликвидности.');
-    if(up&&r.prof1>0&&recs.length<3)recs.push('Результат хороший. Направьте часть прибыли в резерв под семена и удобрения следующего сезона.');
-    if(recs.length===0)recs.push('Существенных рисков в ответах не видно. Пересчитайте сценарий с другой ценой продажи, чтобы проверить устойчивость результата.');
-    return {text:lines,recs:recs.slice(0,4)};
-  }
-
-  function renderResult(r){
-    const up=r.delta>=0,cc=conclude(ans,r);
-    const arrow=up?'<path d="M7 12V2M3 6l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'<path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
-    const c=CROPS[ans.crop];
-    $('#result').innerHTML=
-      '<div class="verdict"><div class="k muted">Изменение прибыли за сезон</div>'+
-      '<div class="big"><span>'+smoney(r.delta)+'</span><span class="chipst '+(up?'up':'down')+'"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">'+arrow+'</svg>'+(up?'Рост':'Падение')+(r.pct!==null?' '+nf(Math.abs(r.pct),0)+'%':'')+'</span></div></div>'+
-      '<div class="tiles">'+
-        '<div class="tile"><span class="k">Прибыль прошлого сезона</span><span class="v">'+money(r.prof0)+'</span><span class="d">Рентабельность '+nf(r.prof0/r.cost0*100,0)+'%</span></div>'+
-        '<div class="tile"><span class="k">Прибыль этого сезона</span><span class="v">'+money(r.prof1)+'</span><span class="d">Рентабельность '+(r.roi===null?'–':nf(r.roi,0)+'%')+'</span></div>'+
-        '<div class="tile"><span class="k">Урожайность</span><span class="v">'+nf(r.y1,1)+' ц/га</span><span class="d">Было '+nf(r.y0,1)+' ц/га</span></div>'+
-        '<div class="tile"><span class="k">Безубыточная цена</span><span class="v">'+(r.pBE===null?'–':nf(r.pBE,0)+' ₽/ц')+'</span><span class="d">Ожидаемая цена '+nf(r.p1,0)+' ₽/ц</span></div>'+
-        '<div class="tile"><span class="k">Прогноз на следующий сезон</span><span class="v">'+money(r.prof2)+'</span><span class="d">'+smoney(r.d2)+' к этому сезону</span></div>'+
-        '<div class="tile"><span class="k">Безубыточная цена следующего сезона</span><span class="v">'+(r.pBE2===null?'–':nf(r.pBE2,0)+' ₽/ц')+'</span><span class="d">Ожидаемая цена '+nf(r.p2,0)+' ₽/ц</span></div>'+
-      '</div>'+
-      '<div class="duo">'+
-        '<div class="panel"><h3>Выручка, затраты и прибыль</h3><p class="muted sub" id="cmpU"></p>'+
-          '<ul class="legend"><li><i class="sw s2"></i>Прошлый сезон</li><li><i class="sw s1"></i>Этот сезон</li></ul>'+
-          '<div class="chart" id="cmp"><div class="plot"></div><div class="tip" hidden></div></div>'+
-          '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="cmpT"></table></div></details></div>'+
-        '<div class="panel"><h3>Из чего сложилось изменение прибыли</h3><p class="muted sub">Вклад урожайности, цены и затрат по очереди, в сумме они дают разницу прибыли.</p>'+
-          '<ul class="legend"><li><i class="sw s2"></i>Прошлый сезон</li><li><i class="sw s1"></i>Этот сезон</li><li><i class="sw up"></i>Прибавляет</li><li><i class="sw down"></i>Отнимает</li></ul>'+
-          '<div class="chart" id="wf"><div class="plot"></div><div class="tip" hidden></div></div>'+
-          '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="wfT"></table></div></details></div>'+
-      '</div>'+
-      '<div class="duo">'+
-        '<div class="panel"><h3>Структура затрат этого сезона</h3><p class="muted sub">Всего '+money(r.cost1)+', это '+nf(r.c1,0)+' ₽/га. Доли типовые для культуры «'+c.n+'», это ориентир, а не ваша бухгалтерия.</p>'+
-          '<div class="donutwrap"><div class="chart" id="dn"><div class="plot"></div><div class="tip" hidden></div></div><ul class="dleg" id="dleg"></ul></div>'+
-          '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="dnT"></table></div></details></div>'+
-        '<div class="panel"><h3>Прибыль по сезонам и влияние инфляции</h3><p class="muted sub" id="snU"></p>'+
-          '<ul class="legend"><li><i class="sw s2"></i>Прошлый сезон</li><li><i class="sw s1"></i>Этот сезон</li><li><i class="sw s3"></i>Следующий, прогноз</li></ul>'+
-          '<div class="chart" id="sn"><div class="plot"></div><div class="tip" hidden></div></div>'+
-          '<div class="out"><div class="k muted">От этого сезона к следующему</div>'+
-            kv('Возврат к обычной урожайности',smoney(r.e2Y))+kv('Изменение цены продажи ('+sg(ans.pg)+'%)',smoney(r.e2P))+kv('Инфляция затрат (+'+nf(ans.inf,0)+'%)',smoney(r.e2C))+kv('Итого',smoney(r.d2))+'</div>'+
-          '<p class="note">Следующий сезон считается при обычной погоде, потери от болезней и вредителей остаются как в этом сезоне.</p></div>'+
-      '</div>'+
-      '<div class="panel"><h3>Точка безубыточности: при какой цене прибыль станет нулём</h3><p class="muted sub" id="beU"></p>'+
-        '<ul class="legend"><li><i class="sw s1"></i>Этот сезон</li><li><i class="sw s3"></i>Следующий, прогноз</li>'+
-          '<li><svg width="20" height="8" aria-hidden="true"><line x1="0" y1="4" x2="20" y2="4" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 4"/></svg>Безубыточная цена</li>'+
-          '<li><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg>Ожидаемая цена продажи</li></ul>'+
-        '<div class="chart" id="be"><div class="plot"></div><div class="tip" hidden></div></div>'+
-        '<p class="note">Проведите по графику или нажмите на него и используйте стрелки, чтобы увидеть прибыль при любой цене.</p>'+
-        '<details class="tableview"><summary>Таблица данных</summary><div class="tscroll"><table id="beT"></table></div></details></div>'+
-      '<div class="panel concl"><h3>Заключение</h3>'+cc.text.map(t=>'<p>'+t+'</p>').join('')+'<p><b>Что можно сделать</b></p><ul>'+cc.recs.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
-        '<p class="note">Модель упрощённая: влияние осадков и жары заложено типовыми коэффициентами культуры, поэтому сравнивайте результат со своими данными.</p></div>'+
-      '<div class="actions"><button type="button" class="btn" id="download">Скачать отчёт</button><button type="button" class="btn ghost" id="copy">Скопировать итог</button><button type="button" class="btn ghost" id="again">Рассчитать заново</button></div>';
-    $('#again').addEventListener('click',()=>{start();$('#bot').scrollIntoView({behavior:reduce?'auto':'smooth'});});
-    $('#download').addEventListener('click',()=>downloadReport(r,cc));
-    $('#copy').addEventListener('click',()=>{
-      const txt='Борозда. '+c.n+', '+nf(ans.area,0)+' га. Изменение прибыли: '+smoney(r.delta)+(r.pct!==null?' ('+sg(r.pct)+'%)':'')+'. Прибыль сезона: '+money(r.prof1)+'. Прогноз на следующий сезон: '+money(r.prof2)+' ('+smoney(r.d2)+').'+(r.pBE!==null?' Безубыточная цена: '+nf(r.pBE,0)+' ₽/ц.':'');
-      const b=$('#copy'),old=b.textContent;
-      const done=ok=>{b.textContent=ok?'Скопировано':'Не удалось скопировать';setTimeout(()=>{b.textContent=old;},1800);};
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false));else done(false);
+}
+function wfTip(el){
+  if(!last)return null;const w=wfRows(last)[+el.dataset.r];
+  const d=w.b-w.a;
+  return {head:w.n,rows:[{key:w.t?(w.cls==='s1'?'var(--s1)':'var(--s2)'):(d>=0?'var(--good)':'var(--bad)'),val:w.t?money(w.b):smoney(d)}],note:w.note};
+}
+function wrapText(s,max){
+  const words=s.split(' '),lines=[];let cur='';
+  words.forEach(w=>{if((cur+' '+w).trim().length>max&&cur){lines.push(cur);cur=w;}else cur=(cur+' '+w).trim();});
+  if(cur)lines.push(cur);return lines;
+}
+function renderCompare(r){
+  const host=$('#cmp');if(!host||!host.clientWidth)return;
+  const plot=host.querySelector('.plot'),ms=metrics(r);
+  const all=[].concat.apply([],ms.map(m=>m.v));
+  const U=unitFor(Math.max.apply(null,all.map(Math.abs)));
+  $('#cmpU').textContent='Значения в '+U.u;
+  const sc=scale(Math.min(0,Math.min.apply(null,all)/U.d),Math.max(0,Math.max.apply(null,all)/U.d),4);
+  const W=Math.max(280,host.clientWidth),H=300,m={l:46,r:8,t:22,b:34};
+  const pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const y=v=>m.t+ph-(v-sc.lo)/(sc.hi-sc.lo)*ph;
+  const gw=pw/3,bw=Math.min(24,(gw-28)/2-1);
+  let g='';
+  sc.ticks.forEach(t=>{const yy=y(t);g+='<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+yy+'" y2="'+yy+'"/><text class="tick" x="'+(m.l-6)+'" y="'+(yy+4)+'" text-anchor="end">'+nf(t,decFor(sc.step))+'</text>';});
+  g+='<line class="axis" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
+  ms.forEach((mt,gi)=>{
+    const cx=m.l+gw*gi+gw/2;
+    mt.v.forEach((v,si)=>{
+      const x=cx+(si===0?-bw-1:1),vv=v/U.d,tip=y(vv);
+      g+='<g class="mark" tabindex="0" data-m="'+gi+'" data-s="'+si+'" role="img" aria-label="'+mt.n+', '+SER[si].n.toLowerCase()+': '+money(v)+'"><rect class="hit" x="'+(x-1)+'" y="'+m.t+'" width="'+(bw+2)+'" height="'+ph+'"/><path class="bar '+SER[si].cls+'" d="'+vbar(x,bw,y(0),tip,4)+'"/></g>';
+      if(gi===2&&si===1){const ly=vv>=0?tip-6:tip+14;g+='<text class="vlabel" x="'+(x+bw/2)+'" y="'+ly+'" text-anchor="middle">'+nf(vv,decFor(sc.step)+1)+'</text>';}
     });
-    attachTips($('#cmp'),cmpTip);
-    attachTips($('#wf'),wfTip);
-    attachTips($('#dn'),dnTip);
-    attachTips($('#sn'),snTip);
-    if(!obsDone){obsDone=true;observe($('#result'),renderCharts);}
-  }
-
-  const SER=[{n:'Прошлый сезон',cls:'s2',col:'var(--s2)'},{n:'Этот сезон',cls:'s1',col:'var(--s1)'}];
-  function metrics(r){return [{n:'Выручка',v:[r.rev0,r.rev1]},{n:'Затраты',v:[r.cost0,r.cost1]},{n:'Прибыль',v:[r.prof0,r.prof1]}];}
-  function cmpTip(el){
-    if(!last)return null;const m=metrics(last)[+el.dataset.m],s=SER[+el.dataset.s];
-    return {head:m.n+', '+s.n.toLowerCase(),rows:[{key:s.col,val:money(m.v[+el.dataset.s])}]};
-  }
-  function wfRows(r){
-    return [
-      {n:'Прибыль прошлого сезона',a:0,b:r.prof0,t:'tot',cls:'s2',note:'Выручка '+money(r.rev0)+', затраты '+money(r.cost0)},
-      {n:'Урожайность',a:r.prof0,b:r.prof0+r.eY,note:nf(r.y0,1)+' → '+nf(r.y1,1)+' ц/га'},
-      {n:'Цена продажи',a:r.prof0+r.eY,b:r.prof0+r.eY+r.eP,note:nf(r.p0,0)+' → '+nf(r.p1,0)+' ₽/ц'},
-      {n:'Затраты',a:r.prof0+r.eY+r.eP,b:r.prof1,note:nf(r.c0,0)+' → '+nf(r.c1,0)+' ₽/га'},
-      {n:'Прибыль этого сезона',a:0,b:r.prof1,t:'tot',cls:'s1',note:'Выручка '+money(r.rev1)+', затраты '+money(r.cost1)}
-    ];
-  }
-  function wfTip(el){
-    if(!last)return null;const w=wfRows(last)[+el.dataset.r];
+    g+='<text class="lab" x="'+cx+'" y="'+(H-10)+'" text-anchor="middle">'+mt.n+'</text>';
+  });
+  plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Сравнение выручки, затрат и прибыли двух сезонов">'+g+'</svg>';
+  $('#cmpT').innerHTML='<thead><tr><th>Показатель</th><th>Прошлый сезон</th><th>Этот сезон</th></tr></thead><tbody>'+ms.map(mt=>'<tr><td>'+mt.n+'</td><td>'+money(mt.v[0])+'</td><td>'+money(mt.v[1])+'</td></tr>').join('')+'</tbody>';
+}
+function renderWaterfall(r){
+  const host=$('#wf');if(!host||!host.clientWidth)return;
+  const plot=host.querySelector('.plot'),rows=wfRows(r);
+  const W=Math.max(280,host.clientWidth),narrow=W<520;
+  const labW=narrow?100:168,maxCh=narrow?14:24;
+  const all=[0];rows.forEach(w=>{all.push(w.a,w.b);});
+  const U=unitFor(Math.max.apply(null,all.map(Math.abs)));
+  const sc=scale(Math.min.apply(null,all)/U.d,Math.max.apply(null,all)/U.d,narrow?3:5);
+  const m={l:labW+8,r:narrow?82:98,t:8,b:30},rowH=42,bh=20;
+  const H=m.t+rows.length*rowH+m.b,pw=W-m.l-m.r;
+  const x=v=>m.l+(v/U.d-sc.lo)/(sc.hi-sc.lo)*pw;
+  let g='';
+  sc.ticks.forEach(t=>{const xx=m.l+(t-sc.lo)/(sc.hi-sc.lo)*pw;g+='<line class="grid" x1="'+xx+'" x2="'+xx+'" y1="'+m.t+'" y2="'+(H-m.b)+'"/><text class="tick" x="'+xx+'" y="'+(H-10)+'" text-anchor="middle">'+nf(t,decFor(sc.step))+'</text>';});
+  g+='<line class="axis" x1="'+x(0)+'" x2="'+x(0)+'" y1="'+m.t+'" y2="'+(H-m.b)+'"/>';
+  rows.forEach((w,i)=>{
+    const yc=m.t+rowH*i+rowH/2,lo=Math.min(w.a,w.b),hi=Math.max(w.a,w.b);
+    let xa=x(lo),xb=x(hi);if(xb-xa<2){xb=xa+2;}
     const d=w.b-w.a;
-    return {head:w.n,rows:[{key:w.t?(w.cls==='s1'?'var(--s1)':'var(--s2)'):(d>=0?'var(--good)':'var(--bad)'),val:w.t?money(w.b):smoney(d)}],note:w.note};
+    let cls,rl=true,rr=true;
+    if(w.t){cls=w.cls;if(w.b>=0)rl=false;else rr=false;}else cls=d>=0?'up':'down';
+    g+='<g class="mark" tabindex="0" data-r="'+i+'" role="img" aria-label="'+w.n+': '+(w.t?money(w.b):smoney(d))+'"><rect class="hit" x="'+m.l+'" y="'+(yc-rowH/2)+'" width="'+pw+'" height="'+rowH+'"/><path class="bar '+cls+'" d="'+hbar(xa,xb,yc,bh,4,rl,rr)+'"/></g>';
+    const lines=wrapText(w.n,maxCh),ty=yc-(lines.length-1)*6+4;
+    g+='<text class="lab" x="0" y="'+ty+'">'+lines.map((ln,k)=>'<tspan x="0" dy="'+(k?12:0)+'">'+ln+'</tspan>').join('')+'</text>';
+    const dd=decFor(sc.step)+1,flat=!w.t&&Math.round(Math.abs(d)/U.d*Math.pow(10,dd))===0;
+    const txt=w.t?nf(w.b/U.d,dd)+' '+U.u:flat?'0 '+U.u:(d>=0?'▲ +':'▼ ')+nf(Math.abs(d)/U.d,dd)+' '+U.u;
+    const tw=txt.length*7;
+    let lx=xb+6,anchor='start';
+    if(lx+tw>W-4){lx=xa-6;anchor='end';}
+    const fill=w.t?'var(--text)':flat?'var(--muted)':(d>=0?'var(--good-text)':'var(--bad-text)');
+    g+='<text class="vlabel" x="'+lx+'" y="'+(yc+4)+'" text-anchor="'+anchor+'" style="fill:'+fill+'">'+txt+'</text>';
+    if(i<rows.length-1){const cx=x(w.b),y1=yc+bh/2,y2=yc+rowH-bh/2;g+='<line class="conn" x1="'+cx+'" x2="'+cx+'" y1="'+y1+'" y2="'+y2+'"/>';}
+  });
+  plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Каскад: вклад урожайности, цены и затрат в изменение прибыли">'+g+'</svg>';
+  $('#wfT').innerHTML='<thead><tr><th>Шаг</th><th>Значение</th></tr></thead><tbody>'+rows.map(w=>'<tr><td>'+w.n+'</td><td>'+(w.t?money(w.b):smoney(w.b-w.a))+'</td></tr>').join('')+'</tbody>';
+}
+
+/* круговая (кольцевая) диаграмма структуры затрат */
+function dnItems(r){
+  const sh=CROPS[ans.crop].cs;
+  return sh.map((s,i)=>({n:CSN[i],pct:s,v:r.cost1*s/100,ha:r.c1*s/100}));
+}
+function dnTip(el){
+  if(!last)return null;const it=dnItems(last)[+el.dataset.c];
+  return {head:it.n,rows:[{key:'var(--c'+(+el.dataset.c+1)+')',val:money(it.v),label:nf(it.pct,0)+'% затрат'}],note:'На гектар: '+nf(it.ha,0)+' ₽'};
+}
+function renderDonut(r){
+  const host=$('#dn');if(!host||!host.clientWidth)return;
+  const plot=host.querySelector('.plot'),items=dnItems(r);
+  const S=host.clientWidth,R=S/2-4,ri=R*.6,cx=S/2,cy=S/2;
+  const pt=(rr,a)=>(cx+rr*Math.cos(a)).toFixed(2)+' '+(cy+rr*Math.sin(a)).toFixed(2);
+  let a0=-Math.PI/2,g='';
+  items.forEach((it,i)=>{
+    const a1=a0+it.pct/100*2*Math.PI,large=(a1-a0)>Math.PI?1:0;
+    const d='M'+pt(R,a0)+'A'+R.toFixed(2)+' '+R.toFixed(2)+' 0 '+large+' 1 '+pt(R,a1)+'L'+pt(ri,a1)+'A'+ri.toFixed(2)+' '+ri.toFixed(2)+' 0 '+large+' 0 '+pt(ri,a0)+'Z';
+    g+='<g class="mark" tabindex="0" data-c="'+i+'" role="img" aria-label="'+it.n+': '+nf(it.pct,0)+'%, '+money(it.v)+'"><path class="arc" style="fill:var(--c'+(i+1)+')" d="'+d+'"/></g>';
+    a0=a1;
+  });
+  g+='<text class="vlabel" x="'+cx+'" y="'+(cy+2)+'" text-anchor="middle" style="font-size:16px">'+money(r.cost1)+'</text><text class="tick" x="'+cx+'" y="'+(cy+18)+'" text-anchor="middle">затраты сезона</text>';
+  plot.innerHTML='<svg viewBox="0 0 '+S+' '+S+'" role="group" aria-label="Кольцевая диаграмма структуры затрат">'+g+'</svg>';
+  $('#dleg').innerHTML=items.map((it,i)=>'<li><i class="sw" style="background:var(--c'+(i+1)+')"></i><span>'+it.n+'</span><b class="pc">'+nf(it.pct,0)+'%</b><span class="am">'+money(it.v)+' · '+nf(it.ha,0)+' ₽/га</span></li>').join('');
+  $('#dnT').innerHTML='<thead><tr><th>Статья</th><th>Доля, %</th><th>Сумма</th><th>₽/га</th></tr></thead><tbody>'+items.map(it=>'<tr><td>'+it.n+'</td><td>'+nf(it.pct,0)+'</td><td>'+money(it.v)+'</td><td>'+nf(it.ha,0)+'</td></tr>').join('')+'</tbody>';
+}
+
+/* прибыль по сезонам */
+function snRows(r){
+  return [
+    {n:'Прошлый сезон',v:r.prof0,cls:'s2',col:'var(--s2)',rev:r.rev0,cost:r.cost0},
+    {n:'Этот сезон',v:r.prof1,cls:'s1',col:'var(--s1)',rev:r.rev1,cost:r.cost1},
+    {n:'Следующий, прогноз',v:r.prof2,cls:'s3',col:'var(--s3)',rev:r.rev2,cost:r.cost2}
+  ];
+}
+function snTip(el){
+  if(!last)return null;const s=snRows(last)[+el.dataset.r];
+  return {head:s.n,rows:[{key:s.col,val:money(s.v)}],note:'Выручка '+money(s.rev)+', затраты '+money(s.cost)};
+}
+function renderSeasons(r){
+  const host=$('#sn');if(!host||!host.clientWidth)return;
+  const plot=host.querySelector('.plot'),rows=snRows(r);
+  const W=Math.max(280,host.clientWidth),narrow=W<460;
+  const labW=narrow?92:128,maxCh=narrow?12:18;
+  const vals=[0].concat(rows.map(s=>s.v));
+  const U=unitFor(Math.max.apply(null,vals.map(Math.abs)));
+  $('#snU').textContent='Прибыль, '+U.u;
+  const sc=scale(Math.min.apply(null,vals)/U.d,Math.max.apply(null,vals)/U.d,narrow?3:4);
+  const m={l:labW+8,r:narrow?88:96,t:8,b:30},rowH=44,bh=22;
+  const H=m.t+rows.length*rowH+m.b,pw=W-m.l-m.r;
+  const x=v=>m.l+(v-sc.lo)/(sc.hi-sc.lo)*pw;
+  let g='';
+  sc.ticks.forEach(t=>{const xx=x(t);g+='<line class="grid" x1="'+xx+'" x2="'+xx+'" y1="'+m.t+'" y2="'+(H-m.b)+'"/><text class="tick" x="'+xx+'" y="'+(H-10)+'" text-anchor="middle">'+nf(t,decFor(sc.step))+'</text>';});
+  g+='<line class="axis" x1="'+x(0)+'" x2="'+x(0)+'" y1="'+m.t+'" y2="'+(H-m.b)+'"/>';
+  rows.forEach((s,i)=>{
+    const yc=m.t+rowH*i+rowH/2,v=s.v/U.d,x0=x(0),x1=x(v);
+    const xa=Math.min(x0,x1),xb=Math.max(x0,x1)+(Math.abs(x1-x0)<2?2:0);
+    const pos=v>=0;
+    g+='<g class="mark" tabindex="0" data-r="'+i+'" role="img" aria-label="'+s.n+': '+money(s.v)+'"><rect class="hit" x="'+m.l+'" y="'+(yc-rowH/2)+'" width="'+pw+'" height="'+rowH+'"/><path class="bar '+s.cls+'" d="'+hbar(xa,xb,yc,bh,4,!pos,pos)+'"/></g>';
+    const lines=wrapText(s.n,maxCh),ty=yc-(lines.length-1)*6+4;
+    g+='<text class="lab" x="0" y="'+ty+'">'+lines.map((ln,k)=>'<tspan x="0" dy="'+(k?12:0)+'">'+ln+'</tspan>').join('')+'</text>';
+    const lx=pos?xb+6:x0+6;
+    g+='<text class="vlabel" x="'+lx+'" y="'+(yc+4)+'" text-anchor="start">'+money(s.v)+'</text>';
+  });
+  plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Прибыль прошлого, этого и следующего сезона">'+g+'</svg>';
+}
+
+/* график безубыточности */
+function renderBreakeven(r){
+  const host=$('#be');if(!host||!host.clientWidth)return;
+  const plot=host.querySelector('.plot'),tip=host.querySelector('.tip');
+  if(r.pBE===null||r.pBE2===null){plot.innerHTML='<p class="note">Для расчёта нужен ненулевой урожай.</p>';return;}
+  const area=r.area;
+  const L=[
+    {n:'Этот сезон',y:r.y1,c:r.c1,p:r.p1,be:r.pBE,col:'var(--s1)'},
+    {n:'Следующий сезон, прогноз',y:r.y2,c:r.c2,p:r.p2,be:r.pBE2,col:'var(--s3)'}
+  ];
+  const prof=(l,p)=>area*(l.y*p-l.c);
+  const xs=[r.pBE,r.pBE2,r.p1,r.p2];
+  const sx=scale(Math.max(0,Math.min.apply(null,xs)*.6),Math.max.apply(null,xs)*1.4,5);
+  const vals=[];L.forEach(l=>{vals.push(prof(l,sx.lo),prof(l,sx.hi),prof(l,l.p));});
+  const U=unitFor(Math.max.apply(null,vals.map(Math.abs)));
+  $('#beU').textContent='Прибыль, '+U.u+', в зависимости от цены продажи, ₽/ц. Безубыточная цена: '+nf(r.pBE,0)+' ₽/ц в этом сезоне и '+nf(r.pBE2,0)+' ₽/ц в следующем.';
+  const sy=scale(Math.min(0,Math.min.apply(null,vals)/U.d),Math.max(0,Math.max.apply(null,vals)/U.d),4);
+  const W=Math.max(280,host.clientWidth),H=330,m={l:46,r:14,t:34,b:50};
+  const pw=W-m.l-m.r,ph=H-m.t-m.b;
+  const X=p=>m.l+(p-sx.lo)/(sx.hi-sx.lo)*pw;
+  const Y=v=>m.t+ph-(v-sy.lo)/(sy.hi-sy.lo)*ph;
+  let g='';
+  sy.ticks.forEach(t=>{const yy=Y(t);g+='<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+yy+'" y2="'+yy+'"/><text class="tick" x="'+(m.l-6)+'" y="'+(yy+4)+'" text-anchor="end">'+nf(t,decFor(sy.step))+'</text>';});
+  sx.ticks.forEach(t=>{const xx=X(t);g+='<text class="tick" x="'+xx+'" y="'+(H-m.b+16)+'" text-anchor="middle">'+nf(t,0)+'</text>';});
+  g+='<text class="tick" x="'+(m.l+pw/2)+'" y="'+(H-8)+'" text-anchor="middle">Цена продажи, ₽/ц</text>';
+  g+='<line class="axis" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(0)+'" y2="'+Y(0)+'"/>';
+  /* пунктир безубыточных цен и подписи */
+  const refs=L.map(l=>({x:X(l.be),be:l.be})).sort((a,b)=>a.x-b.x);
+  refs.forEach((q,i)=>{
+    g+='<line class="ref" x1="'+q.x+'" x2="'+q.x+'" y1="'+m.t+'" y2="'+(m.t+ph)+'"/>';
+    const left=i===0&&refs.length>1&&Math.abs(refs[1].x-q.x)<70;
+    const right=i===1&&Math.abs(refs[1].x-refs[0].x)<70;
+    const anchor=left?'end':right?'start':'middle';
+    const tx=left?q.x-4:right?q.x+4:Math.min(Math.max(q.x,34),W-34);
+    g+='<text class="vlabel" x="'+tx+'" y="'+(m.t-10)+'" text-anchor="'+anchor+'">'+nf(q.be,0)+' ₽/ц</text>';
+  });
+  L.forEach(l=>{
+    g+='<path class="ln" style="stroke:'+l.col+'" d="M'+X(sx.lo)+' '+Y(prof(l,sx.lo)/U.d)+'L'+X(sx.hi)+' '+Y(prof(l,sx.hi)/U.d)+'"/>';
+  });
+  L.forEach(l=>{
+    g+='<circle class="ring" cx="'+X(l.be)+'" cy="'+Y(0)+'" r="5" style="fill:'+l.col+'"/>';
+    g+='<circle class="ring" cx="'+X(l.p)+'" cy="'+Y(prof(l,l.p)/U.d)+'" r="5" style="fill:'+l.col+'"/>';
+  });
+  g+='<line class="xline" x1="0" x2="0" y1="'+m.t+'" y2="'+(m.t+ph)+'" visibility="hidden"/>'+
+     '<circle class="ring xd0" r="4.5" cx="0" cy="0" style="fill:'+L[0].col+'" visibility="hidden"/>'+
+     '<circle class="ring xd1" r="4.5" cx="0" cy="0" style="fill:'+L[1].col+'" visibility="hidden"/>';
+  g+='<g class="xf" tabindex="0" role="img" aria-label="График безубыточности. Стрелки влево и вправо двигают отметку цены."><rect class="hit xhit" x="'+m.l+'" y="'+m.t+'" width="'+pw+'" height="'+ph+'"/></g>';
+  plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Прибыль в зависимости от цены продажи для этого и следующего сезона">'+g+'</svg>';
+  const svg=plot.querySelector('svg'),xl=svg.querySelector('.xline'),d0=svg.querySelector('.xd0'),d1=svg.querySelector('.xd1'),hit=svg.querySelector('.xhit'),xf=svg.querySelector('.xf');
+  let cur=null;
+  function hideX(){cur=null;xl.setAttribute('visibility','hidden');d0.setAttribute('visibility','hidden');d1.setAttribute('visibility','hidden');tip.hidden=true;}
+  function setP(p){
+    p=Math.min(sx.hi,Math.max(sx.lo,p));cur=p;
+    const x=X(p);
+    xl.setAttribute('x1',x);xl.setAttribute('x2',x);xl.setAttribute('visibility','visible');
+    [d0,d1].forEach((d,i)=>{d.setAttribute('cx',x);d.setAttribute('cy',Y(prof(L[i],p)/U.d));d.setAttribute('visibility','visible');});
+    fillTip(tip,{head:'Цена '+nf(p,0)+' ₽/ц',rows:L.map(l=>({key:l.col,val:smoney(prof(l,p)),label:l.n==='Этот сезон'?'этот сезон':'следующий'}))});
+    tip.hidden=false;
+    const w=tip.offsetWidth;
+    tip.style.left=Math.min(Math.max(x+12,0),Math.max(0,host.clientWidth-w))+'px';
+    tip.style.top=(m.t+6)+'px';
   }
-  function wrapText(s,max){
-    const words=s.split(' '),lines=[];let cur='';
-    words.forEach(w=>{if((cur+' '+w).trim().length>max&&cur){lines.push(cur);cur=w;}else cur=(cur+' '+w).trim();});
-    if(cur)lines.push(cur);return lines;
+  const fromEvent=e=>{const b=svg.getBoundingClientRect();return sx.lo+((e.clientX-b.left)/b.width*W-m.l)/pw*(sx.hi-sx.lo);};
+  hit.addEventListener('pointermove',e=>setP(fromEvent(e)));
+  hit.addEventListener('pointerdown',e=>setP(fromEvent(e)));
+  hit.addEventListener('pointerleave',hideX);
+  xf.addEventListener('focus',()=>{if(cur===null)setP(L[0].p);});
+  xf.addEventListener('blur',hideX);
+  xf.addEventListener('keydown',e=>{
+    const st=(sx.hi-sx.lo)/40;
+    if(e.key==='ArrowRight'){e.preventDefault();setP((cur===null?L[0].p:cur)+st);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();setP((cur===null?L[0].p:cur)-st);}
+    else if(e.key==='Home'){e.preventDefault();setP(sx.lo);}
+    else if(e.key==='End'){e.preventDefault();setP(sx.hi);}
+  });
+  const pts=sx.ticks.slice();
+  $('#beT').innerHTML='<thead><tr><th>Цена, ₽/ц</th><th>Этот сезон</th><th>Следующий сезон</th></tr></thead><tbody>'+
+    '<tr><td><b>'+nf(r.pBE,0)+' / '+nf(r.pBE2,0)+'</b> (безубыточная)</td><td>0</td><td>0</td></tr>'+
+    pts.map(p=>'<tr><td>'+nf(p,0)+'</td><td>'+smoney(prof(L[0],p))+'</td><td>'+smoney(prof(L[1],p))+'</td></tr>').join('')+'</tbody>';
+}
+function fillTip(tip,c){
+  tip.textContent='';
+  const h=document.createElement('div');h.className='h';h.textContent=c.head;tip.appendChild(h);
+  (c.rows||[]).forEach(rw=>{
+    const d=document.createElement('div');d.className='r';
+    if(rw.key){const k=document.createElement('i');k.className='key';k.style.background=rw.key;d.appendChild(k);}
+    const b=document.createElement('b');b.textContent=rw.val;d.appendChild(b);
+    if(rw.label){const s=document.createElement('span');s.textContent=rw.label;d.appendChild(s);}
+    tip.appendChild(d);
+  });
+  if(c.note){const n=document.createElement('div');n.className='n';n.textContent=c.note;tip.appendChild(n);}
+}
+function renderCharts(){
+  if(!last||$('#result').hidden)return;
+  renderCompare(last);renderWaterfall(last);renderDonut(last);renderSeasons(last);renderBreakeven(last);
+}
+
+/* шапка прячется при прокрутке вниз и возвращается при прокрутке вверх */
+(function(){
+  const top=document.querySelector('.top');
+  let lastY=window.scrollY,ticking=false;
+  function update(){
+    const y=Math.max(0,window.scrollY),dy=y-lastY;
+    if(y<80)top.classList.remove('hide');
+    else if(dy>6)top.classList.add('hide');
+    else if(dy<-6)top.classList.remove('hide');
+    if(Math.abs(dy)>6||y<80)lastY=y;
+    ticking=false;
   }
-  function renderCompare(r){
-    const host=$('#cmp');if(!host||!host.clientWidth)return;
-    const plot=host.querySelector('.plot'),ms=metrics(r);
-    const all=[].concat.apply([],ms.map(m=>m.v));
-    const U=unitFor(Math.max.apply(null,all.map(Math.abs)));
-    $('#cmpU').textContent='Значения в '+U.u;
-    const sc=scale(Math.min(0,Math.min.apply(null,all)/U.d),Math.max(0,Math.max.apply(null,all)/U.d),4);
-    const W=Math.max(280,host.clientWidth),H=300,m={l:46,r:8,t:22,b:34};
-    const pw=W-m.l-m.r,ph=H-m.t-m.b;
-    const y=v=>m.t+ph-(v-sc.lo)/(sc.hi-sc.lo)*ph;
-    const gw=pw/3,bw=Math.min(24,(gw-28)/2-1);
-    let g='';
-    sc.ticks.forEach(t=>{const yy=y(t);g+='<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+yy+'" y2="'+yy+'"/><text class="tick" x="'+(m.l-6)+'" y="'+(yy+4)+'" text-anchor="end">'+nf(t,decFor(sc.step))+'</text>';});
-    g+='<line class="axis" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
-    ms.forEach((mt,gi)=>{
-      const cx=m.l+gw*gi+gw/2;
-      mt.v.forEach((v,si)=>{
-        const x=cx+(si===0?-bw-1:1),vv=v/U.d,tip=y(vv);
-        g+='<g class="mark" tabindex="0" data-m="'+gi+'" data-s="'+si+'" role="img" aria-label="'+mt.n+', '+SER[si].n.toLowerCase()+': '+money(v)+'"><rect class="hit" x="'+(x-1)+'" y="'+m.t+'" width="'+(bw+2)+'" height="'+ph+'"/><path class="bar '+SER[si].cls+'" d="'+vbar(x,bw,y(0),tip,4)+'"/></g>';
-        if(gi===2&&si===1){const ly=vv>=0?tip-6:tip+14;g+='<text class="vlabel" x="'+(x+bw/2)+'" y="'+ly+'" text-anchor="middle">'+nf(vv,decFor(sc.step)+1)+'</text>';}
-      });
-      g+='<text class="lab" x="'+cx+'" y="'+(H-10)+'" text-anchor="middle">'+mt.n+'</text>';
-    });
-    plot.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Сравнение выручки, затрат и прибыли двух сезонов">'+g+'</svg>';
-    $('#cmpT').innerHTML='<thead><tr><th>Показатель</th><th>Прошлый сезон</th><th>Этот сезон</th></tr></thead><tbody>'+ms.map(mt=>'<tr><td>'+mt.n+'</td><td>'+money(mt.v[0])+'</td><td>'+money(mt.v[1])+'</td></tr>').join('')+'</tbody>';
-  }
-  function renderWaterfall(r){
-    const host=$('#wf');if(!host||!host.clientWidth)return;
-    const plot=host.querySelector('.plot'),rows=wfRows(r);
-    const W=Math.max(280,host.clientWidth),narrow=W<520;
-    const labW=narrow?100:168,maxCh=narrow?14:24;
-    const all=[0];rows.forEach(w=>{all.push(w.a,w.b);});
-    const U=unitFor(Math.max.apply(null,all.map(Math.abs)));
-    const sc=scale(Math.min.apply(null,all)/U.d,Math.max.apply(null,all)/U.d,narrow?3:5);
-    const m={l:labW+8,r:narrow?82:98,t:8,b:30},rowH=42,bh=20;
-    const H=m.t+rows.length*rowH+m.b,pw=W-m.l-m.r;
-    const x=v=>m.l+(v/U.d-sc.lo)/(sc.hi-sc.lo)*pw;
-    let g='';
-    sc.ticks.forEach(t=>{const xx=m.l+(t-sc.lo)/(sc.hi-sc.lo)*pw;g+='<line class="grid" x1="'+xx+'" x2="'+xx+'" y1="'+m.t+'" y2="'+(H-m.b)+'"/><text class="tick" x="'+xx+'" y="'+(H-10)+'" text-anchor="middle">'+nf(t,decFor(sc.step))+'</text>';});
-    g+='<line class="axis" x1="'+x(0)+'" x2="'+x(0)+'" y1="'+m.t+'" y2="'+(H-m.b)+'"/>';
-    rows.forEach((w,i)=>{
-      const yc=m.t+rowH*i+rowH/2,lo=Math.min(w.a,w.b),hi=Math.max(w.a,w.b);
-      let xa=x(lo),xb=x(hi);if(xb-xa<2){xb=xa+2;}
-      const d=w.b-w.a;
-      let cls,rl=true,rr=true;
-      if(w.t){cls=w.cls;if(w.b>=0)rl=false;else rr=false;}else cls=d>=0?'up':'down';
-      g+='<g class="mark" tabindex="0" data-r="'+i+'" role="img" aria-label="'+w.n+': '+(w.t?money(w.b):smoney(d))+'"><rect class="hit" x="'+m.l+'" y="'+(yc-rowH/2)+'" width="'+pw+'" height="'+rowH+'"/><path class="bar '+cls+'" d="'+hbar(xa,xb,yc
+  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  top.addEventListener('focusin',()=>top.classList.remove('hide'));
+})();
+
+start();
+
+})();
+</script>
